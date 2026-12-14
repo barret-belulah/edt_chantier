@@ -1,7 +1,7 @@
 "use strict";
 
 // Pour publier une nouvelle version de l'application : changez ce numéro (v1 → v2 → v3…).
-const VERSION = "v2";
+const VERSION = "v5";
 const PREFIX = "chantier-planner-";
 const CACHE = PREFIX + VERSION;
 
