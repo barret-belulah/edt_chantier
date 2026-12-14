@@ -1,12 +1,12 @@
 "use strict";
 
 // Pour publier une nouvelle version de l'application : changez ce numéro (v1 → v2 → v3…).
-const VERSION = "v1";
+const VERSION = "v2";
 const PREFIX = "chantier-planner-";
 const CACHE = PREFIX + VERSION;
 
 // Fichiers enregistrés à l'installation (chemins relatifs au dossier du service worker).
-const PRECACHE = ["./", "index.html", "manifest.json", "icon-192.png", "icon-512.png", "chantiers.json"];
+const PRECACHE = ["./", "index.html", "manifest.json", "icon-192.png", "icon-512.png"];
 
 self.addEventListener("install", event => {
   event.waitUntil(
@@ -31,22 +31,8 @@ self.addEventListener("fetch", event => {
   if (req.method !== "GET") return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
-  if (url.pathname.endsWith("/chantiers.json")) event.respondWith(networkFirst(req));
-  else event.respondWith(cacheFirst(req));
+  event.respondWith(cacheFirst(req)); // les requêtes vers Supabase (autre domaine) sont ignorées plus haut
 });
-
-// chantiers.json : réseau d'abord, dernière version enregistrée en secours (hors ligne)
-async function networkFirst(req) {
-  const cache = await caches.open(CACHE);
-  try {
-    const res = await fetch(req);
-    if (res.ok) await cache.put(req.url, res.clone());
-    return res; // une erreur serveur (404…) est transmise telle quelle, l'application l'affiche
-  } catch (e) {
-    const hit = await cache.match(req.url);
-    return hit || Response.error();
-  }
-}
 
 // Autres fichiers : cache d'abord, réseau en secours
 async function cacheFirst(req) {
