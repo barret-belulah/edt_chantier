@@ -14,7 +14,7 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 header{padding:14px 16px;border-bottom:1px solid var(--line);background:var(--card);display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
 .header-left,.header-right{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-h1{margin:0;font-size:1.2rem}
+h1{margin:0;font-size:1.15rem}
 h2{margin:0 0 10px;font-size:1.05rem}
 h3{margin:0 0 8px;font-size:.98rem}
 nav.tabs{display:flex;gap:8px;flex-wrap:wrap}
@@ -23,6 +23,8 @@ nav.tabs button.active{background:var(--acc);color:var(--acc-ink)}
 main{max-width:1100px;margin:0 auto;padding:12px;display:grid;gap:12px}
 .planner-grid{display:grid;gap:12px}
 @media(min-width:860px){.planner-grid{grid-template-columns:320px 1fr;align-items:start}aside{position:sticky;top:12px}}
+.two-col{display:grid;gap:12px}
+@media(min-width:860px){.two-col{grid-template-columns:340px 1fr;align-items:start}}
 .card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px}
 aside .card+.card{margin-top:12px}
 label.f{display:block;margin-bottom:10px;font-size:.9rem;color:var(--mute)}
@@ -30,7 +32,6 @@ input,select,textarea,button{font:inherit;color:inherit}
 input[type=text],input[type=email],input[type=password],input[type=tel],input[type=date],select,textarea{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);margin-top:3px;color:var(--ink)}
 select.status-sel{width:auto;margin-top:0;padding:5px 8px;font-size:.88rem}
 input[type=number]{width:5.5rem;padding:8px;border:1px solid var(--line);border-radius:6px;background:var(--bg)}
-input[aria-invalid=true]{border-color:var(--err);background:var(--err-bg)}
 :focus-visible{outline:3px solid var(--acc);outline-offset:1px}
 button{padding:9px 14px;border-radius:6px;border:1px solid var(--acc);background:transparent;cursor:pointer;color:var(--acc)}
 button.primary{background:var(--acc);color:var(--acc-ink)}
@@ -41,24 +42,19 @@ ul.tasks{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 .task{border:1px solid var(--line);border-left:5px solid var(--acc);border-radius:6px;padding:10px 12px;background:var(--card)}
 .task.attente{border-left-color:#5a7fa6;background:var(--att)}
 .task.off{opacity:.55;border-left-color:var(--line)}
-.task.done-task{border-left-color:#2e7d32}
-.top{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
-.top-left{display:flex;gap:10px;align-items:flex-start;flex:1;min-width:220px}
-.top input[type=checkbox]{width:22px;height:22px;margin-top:3px;flex:none;accent-color:var(--acc)}
+.top{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.top-left{display:flex;gap:10px;align-items:center;flex:1;min-width:220px}
+.top input[type=checkbox]{width:22px;height:22px;flex:none;accent-color:var(--acc)}
 .nm{font-weight:600}.id{color:var(--mute);font-weight:400;margin-right:6px}
 .fields{display:flex;flex-wrap:wrap;gap:14px;margin:8px 0 0 32px;align-items:center}
 .fields label{font-size:.9rem;color:var(--mute);display:flex;gap:6px;align-items:center}
 .meta{margin:6px 0 0 32px;font-size:.88rem;color:var(--mute)}
-.meta b{color:var(--ink);font-weight:600}
 .badge{display:inline-block;padding:2px 9px;border-radius:10px;background:var(--warn-bg);color:var(--warn);font-size:.82rem;font-weight:600}
 .state-pill{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;font-size:.82rem;font-weight:600}
 .state-pill.a_venir{background:var(--att);color:#2b547e}
 .state-pill.en_cours{background:var(--warn-bg);color:var(--warn)}
 .state-pill.termine{background:var(--ok-bg);color:var(--ok)}
 @media (prefers-color-scheme:dark){.state-pill.a_venir{color:#9bc2ea}}
-.subs{margin:8px 0 0 32px;padding:0;list-style:none;display:grid;gap:6px;border-top:1px dashed var(--line);padding-top:8px}
-.subs li{display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:.92rem}
-.msg{font-size:.82rem;color:var(--err);margin:4px 0 0 32px}
 .totals{position:sticky;bottom:0;display:flex;flex-wrap:wrap;gap:6px 24px;align-items:baseline;background:var(--acc);color:var(--acc-ink);padding:12px 14px;border-radius:8px;margin-top:12px}
 .totals .big{font-size:1.5rem;font-weight:700}
 .totals small{opacity:.9}
@@ -77,12 +73,10 @@ th{color:var(--mute);font-weight:600;white-space:nowrap}
 tr.late td{color:var(--err)}
 .ok{margin:0 0 8px;padding:10px 12px;border-radius:6px;border:1px solid var(--acc)}
 .bad{margin:0 0 8px;padding:10px 12px;border-radius:6px;border:1px solid var(--err);background:var(--err-bg);color:var(--err);font-weight:600}
-.hyp{margin-top:14px;padding:12px;border:1px solid var(--line);border-radius:6px;background:var(--bg);font-size:.9rem}
-.hyp h3{margin:0 0 6px;font-size:1rem}.hyp ul{margin:0;padding-left:18px}.hyp li{margin-bottom:5px}
 .actions{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
 .stale{margin:0 0 10px;padding:10px 12px;border-radius:6px;background:var(--warn-bg);color:var(--warn);font-weight:600}
 #offline,#cachenote,#auth-banner{background:var(--warn-bg);color:var(--warn);text-align:center;font-size:.85rem;padding:5px 8px}
-.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:8px;margin:10px 0 12px}
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:10px 0 12px}
 .kpi{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:10px}
 .kpi .val{font-size:1.35rem;font-weight:700;display:block}
 .kpi .lbl{font-size:.82rem;color:var(--mute)}
@@ -104,17 +98,13 @@ tr.late td{color:var(--err)}
 .feedback.ok{background:var(--bg);border:1px solid var(--acc);color:var(--ink)}
 .feedback.err{background:var(--err-bg);border:1px solid var(--err);color:var(--err)}
 .save-note{font-size:.8rem;color:var(--mute)}
-
-/* Pop-ups modales */
 .modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:14px;z-index:1000}
 .modal-backdrop[hidden]{display:none}
-.modal-card{width:100%;max-width:560px;max-height:90vh;overflow-y:auto;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;box-shadow:0 12px 32px rgba(0,0,0,.25)}
+.modal-card{width:100%;max-width:560px;max-height:90vh;overflow-y:auto;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px}
 .modal-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;border-bottom:1px solid var(--line);padding-bottom:8px}
 .modal-head h2{margin:0}
-.modal-close{padding:4px 10px;font-size:.9rem}
 .auth-tabs{display:flex;gap:8px;margin-bottom:12px}
 .auth-tabs button.active{background:var(--acc);color:var(--acc-ink)}
-@media print{aside select,button,nav.tabs,.header-right,.modal-backdrop{display:none}.totals{position:static}}
 </style>
 </head>
 <body>
@@ -122,8 +112,10 @@ tr.late td{color:var(--err)}
   <div class="header-left">
     <h1>Planificateur de chantiers paysagers</h1>
     <nav class="tabs" aria-label="Navigation principale">
-      <button type="button" class="active" id="tab-planning">Bibliothèque &amp; Planning</button>
-      <button type="button" id="tab-chantiers">Tableau de bord (<span id="mc-count">0</span>)</button>
+      <button type="button" class="active" data-page="planning">Planning</button>
+      <button type="button" data-page="chantiers">Tableau de bord (<span id="mc-count">0</span>)</button>
+      <button type="button" data-page="entreprises">Entreprises</button>
+      <button type="button" data-page="clients">Clients</button>
     </nav>
   </div>
 
@@ -135,22 +127,22 @@ tr.late td{color:var(--err)}
 </header>
 
 <div id="offline" role="status" hidden>Vous êtes hors ligne</div>
-<div id="auth-banner" role="status" hidden>Connectez-vous via « Connexion / Compte » pour gérer vos chantiers dans Supabase.</div>
+<div id="auth-banner" role="status" hidden>Connectez-vous via « Connexion / Compte » pour gérer vos entreprises, clients et chantiers.</div>
 <div id="cachenote" role="status" hidden></div>
 <div id="err" role="alert" hidden></div>
 
 <main id="app" hidden>
-  <!-- Page 1 : Bibliothèque & Planning -->
-  <section id="view-planning" class="planner-grid">
+  <!-- Page 1 : Planning -->
+  <section id="page-planning" class="planner-grid">
     <aside>
       <section class="card">
-        <h2>Chantier</h2>
+        <h2>Modèle de chantier</h2>
         <label class="f">Type de chantier<select id="sel"></select></label>
-        <button type="button" id="reset">Rétablir les valeurs du fichier</button>
+        <button type="button" id="reset">Réinitialiser le modèle</button>
       </section>
       <section class="card">
         <h2>Équipe</h2>
-        <label class="f">Effectif disponible dans l’équipe<input type="number" id="d-cap" min="1" step="1" inputmode="numeric"></label>
+        <label class="f">Effectif disponible<input type="number" id="d-cap" min="1" step="1" inputmode="numeric"></label>
       </section>
       <section class="card">
         <h2>Dates</h2>
@@ -161,44 +153,41 @@ tr.late td{color:var(--err)}
         <ul class="chips" id="d-list"></ul>
       </section>
       <section class="card">
-        <h2>Entreprise</h2>
-        <label class="f">Nom<input type="text" id="e-nom" autocomplete="organization"></label>
-        <label class="f">Téléphone<input type="tel" id="e-tel" autocomplete="tel"></label>
-        <label class="f">E-mail<input type="email" id="e-mail" autocomplete="email"></label>
-      </section>
-      <section class="card">
-        <h2>Client</h2>
-        <label class="f">Nom<input type="text" id="c-nom"></label>
+        <h2>Entreprise &amp; Client</h2>
+        <label class="f">Entreprise<select id="sel-entreprise"></select></label>
+        <label class="f">Client<select id="sel-client"></select></label>
         <label class="f">Adresse du chantier<input type="text" id="c-adr"></label>
       </section>
     </aside>
+
     <section>
       <div class="card">
         <h2 id="titre"></h2>
-        <div id="cur-progress" class="progress-wrap" style="margin-bottom:10px"></div>
         <ul class="tasks" id="tasks"></ul>
-        <p class="note">Cochez les tâches à réaliser ; modifiez durée (pas de 0,5), effectif ou état d’avancement si besoin. Le total additionne les durées des tâches cochées, mises bout à bout, sans tenir compte des tâches en parallèle.</p>
       </div>
       <div class="totals" aria-live="polite">
-        <span><span class="big" id="t-dur">0</span> j <small>durée totale cumulée</small></span>
-        <span><span class="big" id="t-eff">0</span> j-h <small>effort (durée × effectif)</small></span>
+        <span><span class="big" id="t-dur">0</span> j <small>durée cumulée</small></span>
+        <span><span class="big" id="t-eff">0</span> j-h <small>effort</small></span>
         <small id="t-cnt"></small>
       </div>
-      <div class="card plan" id="plan">
+      <div class="card plan">
         <h2>Planning</h2>
-        <div class="actions"><button type="button" class="primary" id="b-calc">Recalculer le planning</button><button type="button" id="b-ics" disabled>Exporter le planning (.ics)</button></div>
-        <p class="stale" id="stale" role="status" hidden>Les données ont changé depuis le dernier calcul : cliquez sur « Recalculer le planning ». L’export est désactivé tant que le planning n’est pas à jour.</p>
+        <div class="actions">
+          <button type="button" class="primary" id="b-calc">Recalculer le planning</button>
+          <button type="button" id="b-ics" disabled>Exporter (.ics)</button>
+        </div>
+        <p class="stale" id="stale" role="status" hidden>Données modifiées : cliquez sur « Recalculer le planning ».</p>
         <div id="plan-body" aria-live="polite"></div>
       </div>
     </section>
   </section>
 
   <!-- Page 2 : Tableau de bord « Mes chantiers » -->
-  <section id="view-chantiers" class="card" hidden>
+  <section id="page-chantiers" class="card" hidden>
     <div class="chantier-head">
       <div>
         <h2>Tableau de bord — Mes chantiers</h2>
-        <p class="note" style="margin-top:0">Suivi en temps réel des chantiers enregistrés dans Supabase.</p>
+        <p class="note" style="margin-top:0">Faites évoluer le statut des tâches directement depuis ce tableau de bord.</p>
       </div>
       <div class="actions" style="margin-bottom:0">
         <button type="button" class="primary" id="open-create-modal">+ Nouveau chantier</button>
@@ -208,7 +197,7 @@ tr.late td{color:var(--err)}
 
     <div id="mc-kpis" class="kpi-grid" aria-live="polite"></div>
 
-    <div class="filter-bar" role="group" aria-label="Filtrer les chantiers par état">
+    <div class="filter-bar" role="group" aria-label="Filtrer par état">
       <button type="button" class="filter-btn active" data-filter="tous">Tous (<span id="f-cnt-tous">0</span>)</button>
       <button type="button" class="filter-btn" data-filter="a_venir">À venir (<span id="f-cnt-a_venir">0</span>)</button>
       <button type="button" class="filter-btn" data-filter="en_cours">En cours (<span id="f-cnt-en_cours">0</span>)</button>
@@ -218,26 +207,68 @@ tr.late td{color:var(--err)}
     <div id="mc-sync-status" class="save-note" aria-live="polite"></div>
     <div id="mc-list"></div>
   </section>
+
+  <!-- Page 3 : Entreprises (Ajouter / Modifier) -->
+  <section id="page-entreprises" class="two-col" hidden>
+    <div class="card">
+      <h2 id="ent-form-title">Ajouter une entreprise</h2>
+      <form id="ent-form">
+        <input type="hidden" id="ent-id">
+        <label class="f">Nom de l’entreprise<input type="text" id="ent-nom" required placeholder="Ex. Paysage du Sud"></label>
+        <label class="f">Téléphone<input type="tel" id="ent-tel" placeholder="04 67 00 00 00"></label>
+        <label class="f">E-mail<input type="email" id="ent-email" placeholder="contact@entreprise.fr"></label>
+        <label class="f">Adresse<input type="text" id="ent-adr" placeholder="12 rue des Champs"></label>
+        <div class="actions" style="margin-top:12px">
+          <button type="submit" class="primary" id="ent-submit">Enregistrer</button>
+          <button type="button" id="ent-cancel">Réinitialiser</button>
+        </div>
+        <div id="ent-msg" aria-live="polite"></div>
+      </form>
+    </div>
+    <div class="card">
+      <h2>Liste des entreprises</h2>
+      <div id="ent-list"></div>
+    </div>
+  </section>
+
+  <!-- Page 4 : Clients (Ajouter / Modifier) -->
+  <section id="page-clients" class="two-col" hidden>
+    <div class="card">
+      <h2 id="cli-form-title">Ajouter un client</h2>
+      <form id="cli-form">
+        <input type="hidden" id="cli-id">
+        <label class="f">Nom du client<input type="text" id="cli-nom" required placeholder="Ex. Mme Claire Moreau"></label>
+        <label class="f">Téléphone<input type="tel" id="cli-tel" placeholder="06 00 00 00 00"></label>
+        <label class="f">E-mail<input type="email" id="cli-email" placeholder="client@exemple.fr"></label>
+        <label class="f">Adresse<input type="text" id="cli-adr" placeholder="8 chemin des Oliviers"></label>
+        <div class="actions" style="margin-top:12px">
+          <button type="submit" class="primary" id="cli-submit">Enregistrer</button>
+          <button type="button" id="cli-cancel">Réinitialiser</button>
+        </div>
+        <div id="cli-msg" aria-live="polite"></div>
+      </form>
+    </div>
+    <div class="card">
+      <h2>Liste des clients</h2>
+      <div id="cli-list"></div>
+    </div>
+  </section>
 </main>
 
-<!-- Pop-up 1 : Connexion & Création de compte -->
-<div class="modal-backdrop" id="modal-auth" role="dialog" aria-modal="true" aria-labelledby="modal-auth-title" hidden>
+<!-- Pop-up Connexion / Création de compte -->
+<div class="modal-backdrop" id="modal-auth" role="dialog" aria-modal="true" hidden>
   <div class="modal-card">
     <div class="modal-head">
-      <h2 id="modal-auth-title">Compte &amp; Connexion</h2>
-      <button type="button" class="modal-close" data-close-modal="modal-auth" aria-label="Fermer">✕</button>
+      <h2>Compte &amp; Connexion</h2>
+      <button type="button" data-close-modal="modal-auth">✕</button>
     </div>
     <div class="auth-tabs" role="tablist">
-      <button type="button" class="active" id="auth-tab-login" role="tab" aria-selected="true">Connexion</button>
-      <button type="button" id="auth-tab-signup" role="tab" aria-selected="false">Créer un compte</button>
+      <button type="button" class="active" id="auth-tab-login">Connexion</button>
+      <button type="button" id="auth-tab-signup">Créer un compte</button>
     </div>
     <form id="auth-modal-form">
-      <label class="f">Adresse e-mail
-        <input type="email" id="modal-auth-email" required autocomplete="username" placeholder="nom@exemple.fr">
-      </label>
-      <label class="f">Mot de passe
-        <input type="password" id="modal-auth-password" required autocomplete="current-password" placeholder="6 caractères minimum">
-      </label>
+      <label class="f">E-mail<input type="email" id="modal-auth-email" required autocomplete="username"></label>
+      <label class="f">Mot de passe<input type="password" id="modal-auth-password" required autocomplete="current-password"></label>
       <div class="actions" style="margin-top:12px">
         <button type="submit" class="primary" id="modal-auth-submit">Se connecter</button>
         <button type="button" data-close-modal="modal-auth">Annuler</button>
@@ -247,35 +278,23 @@ tr.late td{color:var(--err)}
   </div>
 </div>
 
-<!-- Pop-up 2 : Création de chantier (CRUD - Create) -->
-<div class="modal-backdrop" id="modal-create" role="dialog" aria-modal="true" aria-labelledby="modal-create-title" hidden>
+<!-- Pop-up Création de chantier -->
+<div class="modal-backdrop" id="modal-create" role="dialog" aria-modal="true" hidden>
   <div class="modal-card">
     <div class="modal-head">
-      <h2 id="modal-create-title">Créer un chantier</h2>
-      <button type="button" class="modal-close" data-close-modal="modal-create" aria-label="Fermer">✕</button>
+      <h2>Ajouter un chantier</h2>
+      <button type="button" data-close-modal="modal-create">✕</button>
     </div>
     <form id="mc-form">
-      <label class="f">Modèle de la bibliothèque
-        <select id="mc-modele"></select>
-      </label>
-      <label class="f">Nom du chantier
-        <input type="text" id="mc-nom" required placeholder="Ex. Aménagement allée – Résidence des Pins">
-      </label>
-      <label class="f">Client (fictif)
-        <input type="text" id="mc-client" required placeholder="Ex. Mme Claire Moreau (fictif)">
-      </label>
-      <label class="f">Adresse du chantier (fictive, facultative)
-        <input type="text" id="mc-adr" placeholder="Ex. 8 chemin des Oliviers, 34000 Montpellier">
-      </label>
-      <label class="f">Date de début
-        <input type="date" id="mc-debut" required>
-      </label>
-      <label class="f">Date de fin prévue
-        <input type="date" id="mc-fin" required>
-      </label>
-      <p class="note">La date de fin prévue est estimée automatiquement à partir du modèle ; vous pouvez l’ajuster.</p>
+      <label class="f">Modèle<select id="mc-modele"></select></label>
+      <label class="f">Nom du chantier<input type="text" id="mc-nom" required placeholder="Ex. Aménagement allée"></label>
+      <label class="f">Entreprise<select id="mc-entreprise"></select></label>
+      <label class="f">Client<select id="mc-client"></select></label>
+      <label class="f">Adresse du chantier<input type="text" id="mc-adr"></label>
+      <label class="f">Date de début<input type="date" id="mc-debut" required></label>
+      <label class="f">Date de fin prévue<input type="date" id="mc-fin" required></label>
       <div class="actions" style="margin-top:12px">
-        <button type="submit" class="primary" id="mc-submit">Enregistrer le chantier</button>
+        <button type="submit" class="primary" id="mc-submit">Enregistrer</button>
         <button type="button" data-close-modal="modal-create">Fermer</button>
       </div>
       <div id="mc-msg" aria-live="polite"></div>
@@ -283,46 +302,28 @@ tr.late td{color:var(--err)}
   </div>
 </div>
 
-<!-- Pop-up 3 : Modification d'un chantier (CRUD - Update / Delete) -->
-<div class="modal-backdrop" id="modal-edit" role="dialog" aria-modal="true" aria-labelledby="modal-edit-title" hidden>
+<!-- Pop-up Modification de chantier -->
+<div class="modal-backdrop" id="modal-edit" role="dialog" aria-modal="true" hidden>
   <div class="modal-card">
     <div class="modal-head">
-      <h2 id="modal-edit-title">Modifier le chantier</h2>
-      <button type="button" class="modal-close" data-close-modal="modal-edit" aria-label="Fermer">✕</button>
+      <h2>Modifier le chantier</h2>
+      <button type="button" data-close-modal="modal-edit">✕</button>
     </div>
     <form id="edit-chantier-form">
       <input type="hidden" id="edit-c-idx">
-      <label class="f">Nom du chantier
-        <input type="text" id="edit-c-nom" required>
-      </label>
-      <label class="f">Client
-        <input type="text" id="edit-c-client" required>
-      </label>
-      <label class="f">Adresse du chantier
-        <input type="text" id="edit-c-adr">
-      </label>
-      <label class="f">Date de début
-        <input type="date" id="edit-c-debut">
-      </label>
-      <label class="f">Date de fin prévue
-        <input type="date" id="edit-c-fin">
-      </label>
-      <label class="f">Statut du chantier
-        <select id="edit-c-statut">
-          <option value="brouillon">Brouillon</option>
-          <option value="planifie">Planifié</option>
-          <option value="en_cours">En cours</option>
-          <option value="termine">Terminé</option>
-          <option value="annule">Annulé</option>
-        </select>
-      </label>
+      <label class="f">Nom du chantier<input type="text" id="edit-c-nom" required></label>
+      <label class="f">Entreprise<select id="edit-c-entreprise"></select></label>
+      <label class="f">Client<select id="edit-c-client"></select></label>
+      <label class="f">Adresse du chantier<input type="text" id="edit-c-adr"></label>
+      <label class="f">Date de début<input type="date" id="edit-c-debut"></label>
+      <label class="f">Date de fin prévue<input type="date" id="edit-c-fin"></label>
       <div style="margin-top:10px">
-        <h3>État des tâches</h3>
+        <h3>Statut des tâches</h3>
         <ul id="edit-c-tasks" class="chantier-tasks-list"></ul>
       </div>
       <div class="actions" style="margin-top:14px;justify-content:space-between">
         <div class="actions" style="margin-bottom:0">
-          <button type="submit" class="primary" id="edit-c-save">Enregistrer les modifications</button>
+          <button type="submit" class="primary">Enregistrer</button>
           <button type="button" data-close-modal="modal-edit">Annuler</button>
         </div>
         <button type="button" class="danger" id="edit-c-delete">Supprimer</button>
@@ -338,51 +339,51 @@ const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fmt = n => String(Math.round(n * 100) / 100).replace(".", ",");
 const isHalf = n => typeof n === "number" && isFinite(n) && n >= 0 && Math.abs(n * 2 - Math.round(n * 2)) < 1e-9;
+
 const SUPABASE_URL = "https://wvmnemqvbllzzanyeyyd.supabase.co";
 const SUPABASE_KEY = "sb_publishable_ZAdJgA8JEsrJ8qNbpfSy2A_UYKwyULh";
 const SESSION_KEY = "chantier-planner-sb-session";
 const CACHE_KEY = "chantier-planner-modeles";
 const CHANTIERS_CACHE_KEY = "chantier-planner-mes-chantiers";
+const ENT_CACHE_KEY = "chantier-planner-entreprises";
+const CLI_CACHE_KEY = "chantier-planner-clients";
+
 const STATUTS = { a_faire: "À faire", en_cours: "En cours", terminee: "Terminée" };
 const VALID_STATUTS = new Set(Object.keys(STATUTS));
 const ETATS_CHANTIER = { a_venir: "À venir", en_cours: "En cours", termine: "Terminé" };
 
-let data = [], cur = null, st = {}, mesChantiers = [], activeFilter = "tous";
-let authSession = null, authMode = "login";
+let data = [], cur = null, st = {};
+let mesChantiers = [], entreprises = [], clients = [];
+let activeFilter = "tous", authSession = null, authMode = "login";
 
-/* ===== Modales (Pop-up) ===== */
-function openModal(id) {
-  const el = $("#" + id);
-  if (!el) return;
-  el.hidden = false;
-  const focusable = el.querySelector("input:not([type=hidden]), select, button:not(.modal-close)");
-  if (focusable) focusable.focus();
+/* ===== Modales ===== */
+function openModal(id) { const el = $("#" + id); if (el) el.hidden = false; }
+function closeModal(id) { const el = $("#" + id); if (el) el.hidden = true; }
+document.querySelectorAll("[data-close-modal]").forEach(b => b.addEventListener("click", () => closeModal(b.dataset.closeModal)));
+document.querySelectorAll(".modal-backdrop").forEach(bd => bd.addEventListener("click", e => { if (e.target === bd) bd.hidden = true; }));
+
+/* ===== Navigation pages ===== */
+function switchPage(page) {
+  ["planning", "chantiers", "entreprises", "clients"].forEach(p => {
+    $("#page-" + p).hidden = (p !== page);
+    $('nav.tabs button[data-page="' + p + '"]').classList.toggle("active", p === page);
+  });
 }
-function closeModal(id) {
-  const el = $("#" + id);
-  if (el) el.hidden = true;
-}
-document.querySelectorAll("[data-close-modal]").forEach(btn => {
-  btn.addEventListener("click", () => closeModal(btn.dataset.closeModal));
-});
-document.querySelectorAll(".modal-backdrop").forEach(bd => {
-  bd.addEventListener("click", e => {
-    if (e.target === bd) bd.hidden = true;
+document.querySelectorAll('nav.tabs button[data-page]').forEach(btn => {
+  btn.addEventListener("click", async () => {
+    const p = btn.dataset.page;
+    switchPage(p);
+    if (p === "chantiers") await loadMesChantiers();
+    if (p === "entreprises") await loadEntreprises();
+    if (p === "clients") await loadClients();
   });
 });
-document.addEventListener("keydown", e => {
-  if (e.key === "Escape") {
-    document.querySelectorAll(".modal-backdrop:not([hidden])").forEach(m => { m.hidden = true; });
-  }
-});
 
-/* ===== Authentification ===== */
+/* ===== Auth ===== */
 function lireSession() {
   try {
-    const raw = localStorage.getItem(SESSION_KEY);
-    if (!raw) return null;
-    const parsed = JSON.parse(raw);
-    return parsed && parsed.access_token && parsed.user && parsed.user.id ? parsed : null;
+    const p = JSON.parse(localStorage.getItem(SESSION_KEY) || "null");
+    return p && p.access_token && p.user && p.user.id ? p : null;
   } catch (e) { return null; }
 }
 function ecrireSession(sess) {
@@ -390,15 +391,18 @@ function ecrireSession(sess) {
   try {
     if (authSession) localStorage.setItem(SESSION_KEY, JSON.stringify(authSession));
     else localStorage.removeItem(SESSION_KEY);
-  } catch (e) { /* sans conséquence */ }
-  renderAuthUi();
+  } catch (e) {}
+  const loggedIn = Boolean(authSession && authSession.user && authSession.user.id);
+  $("#open-auth-modal").hidden = loggedIn;
+  $("#btn-logout").hidden = !loggedIn;
+  $("#auth-user-label").hidden = !loggedIn;
+  $("#auth-banner").hidden = loggedIn;
+  $("#auth-user-label").textContent = loggedIn ? (authSession.user.email || authSession.user.id) : "";
 }
 function getBearerToken() {
   if (authSession && authSession.access_token) {
     const nowSec = Math.floor(Date.now() / 1000);
-    if (!authSession.expires_at || authSession.expires_at > nowSec + 15) {
-      return authSession.access_token;
-    }
+    if (!authSession.expires_at || authSession.expires_at > nowSec + 15) return authSession.access_token;
   }
   return SUPABASE_KEY;
 }
@@ -419,32 +423,16 @@ async function refreshSessionIfNeeded() {
       const next = await res.json();
       if (next && next.access_token && next.user) ecrireSession(next);
     }
-  } catch (e) { /* sans conséquence */ }
-}
-function renderAuthUi() {
-  const loggedIn = Boolean(authSession && authSession.user && authSession.user.id);
-  $("#open-auth-modal").hidden = loggedIn;
-  $("#btn-logout").hidden = !loggedIn;
-  $("#auth-user-label").hidden = !loggedIn;
-  $("#auth-banner").hidden = loggedIn;
-  $("#auth-user-label").textContent = loggedIn ? (authSession.user.email || authSession.user.id) : "";
+  } catch (e) {}
 }
 function setAuthTab(mode) {
   authMode = mode;
-  const isLogin = mode === "login";
-  $("#auth-tab-login").classList.toggle("active", isLogin);
-  $("#auth-tab-login").setAttribute("aria-selected", String(isLogin));
-  $("#auth-tab-signup").classList.toggle("active", !isLogin);
-  $("#auth-tab-signup").setAttribute("aria-selected", String(!isLogin));
-  $("#modal-auth-submit").textContent = isLogin ? "Se connecter" : "Créer un compte";
-  $("#modal-auth-password").setAttribute("autocomplete", isLogin ? "current-password" : "new-password");
+  $("#auth-tab-login").classList.toggle("active", mode === "login");
+  $("#auth-tab-signup").classList.toggle("active", mode === "signup");
+  $("#modal-auth-submit").textContent = mode === "login" ? "Se connecter" : "Créer un compte";
   $("#modal-auth-msg").textContent = "";
-  $("#modal-auth-msg").className = "";
 }
-$("#open-auth-modal").addEventListener("click", () => {
-  setAuthTab("login");
-  openModal("modal-auth");
-});
+$("#open-auth-modal").addEventListener("click", () => { setAuthTab("login"); openModal("modal-auth"); });
 $("#auth-tab-login").addEventListener("click", () => setAuthTab("login"));
 $("#auth-tab-signup").addEventListener("click", () => setAuthTab("signup"));
 
@@ -452,40 +440,32 @@ $("#auth-modal-form").addEventListener("submit", async ev => {
   ev.preventDefault();
   const email = $("#modal-auth-email").value.trim();
   const password = $("#modal-auth-password").value;
-  const msgEl = $("#modal-auth-msg");
-  if (!email || !password || (!authMode || (authMode === "signup" && password.length < 6))) {
-    msgEl.className = "feedback err";
-    msgEl.textContent = "Renseignez un e-mail et un mot de passe (6 caractères minimum pour l’inscription).";
-    return;
-  }
-  const endpoint = authMode === "login"
-    ? SUPABASE_URL + "/auth/v1/token?grant_type=password"
-    : SUPABASE_URL + "/auth/v1/signup";
+  const msg = $("#modal-auth-msg");
+  const endpoint = authMode === "login" ? "/auth/v1/token?grant_type=password" : "/auth/v1/signup";
   try {
-    const res = await fetch(endpoint, {
+    const res = await fetch(SUPABASE_URL + endpoint, {
       method: "POST",
       headers: { apikey: SUPABASE_KEY, "Content-Type": "application/json" },
       body: JSON.stringify({ email, password })
     });
     const payload = await res.json().catch(() => ({}));
     if (!res.ok) {
-      msgEl.className = "feedback err";
-      msgEl.textContent = payload.error_description || payload.msg || payload.message || ("Erreur (" + res.status + ")");
+      msg.className = "feedback err";
+      msg.textContent = payload.error_description || payload.msg || payload.message || ("Erreur " + res.status);
       return;
     }
     $("#modal-auth-password").value = "";
     if (payload.access_token && payload.user) {
       ecrireSession(payload);
       closeModal("modal-auth");
-      await loadMesChantiers();
-      setMcMessage("Connecté en tant que " + email + ".", false);
+      await Promise.all([loadEntreprises(), loadClients(), loadMesChantiers()]);
     } else {
-      msgEl.className = "feedback ok";
-      msgEl.textContent = "Compte créé. Confirmez votre adresse e-mail si demandé puis connectez-vous.";
+      msg.className = "feedback ok";
+      msg.textContent = "Compte créé. Vérifiez votre e-mail si nécessaire puis connectez-vous.";
     }
   } catch (e) {
-    msgEl.className = "feedback err";
-    msgEl.textContent = "Erreur réseau : " + e.message;
+    msg.className = "feedback err";
+    msg.textContent = e.message;
   }
 });
 
@@ -494,108 +474,264 @@ $("#btn-logout").addEventListener("click", async () => {
     await fetch(SUPABASE_URL + "/auth/v1/logout", { method: "POST", headers: sbHeaders() }).catch(() => {});
   }
   ecrireSession(null);
-  mesChantiers = [];
-  renderMesChantiers();
-  setMcMessage("Vous êtes déconnecté.", false);
+  mesChantiers = []; entreprises = []; clients = [];
+  renderMesChantiers(); renderEntreprises(); renderClients(); populateEntitySelects();
 });
 
-/* ===== Métriques & Helpers ===== */
+/* ===== Helpers & Cache ===== */
 function normalizeStatut(v) { return VALID_STATUTS.has(v) ? v : "a_faire"; }
+function statutSelectHtml(currentStatut, attrs) {
+  const curSt = normalizeStatut(currentStatut);
+  return '<select class="status-sel" aria-label="Statut de la tâche" ' + attrs + '>' +
+    Object.entries(STATUTS).map(([val, lbl]) => '<option value="' + val + '"' + (val === curSt ? " selected" : "") + '>' + esc(lbl) + "</option>").join("") +
+    "</select>";
+}
+function readJson(k, fb) { try { const v = JSON.parse(localStorage.getItem(k) || "null"); return v ?? fb; } catch (e) { return fb; } }
+function writeJson(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
 
-function computeChantierMetrics(chantier) {
-  const tList = Array.isArray(chantier && chantier.taches) ? chantier.taches : [];
-  const total = tList.length;
-  const done = tList.filter(t => normalizeStatut(t.statut) === "terminee").length;
-  const inProgress = tList.filter(t => normalizeStatut(t.statut) === "en_cours").length;
-  const remaining = Math.max(0, total - done);
-  const pct = total > 0 ? Math.round((done / total) * 100) : 0;
-  const todayIso = new Date().toISOString().slice(0, 10);
-  let etatKey = "a_venir";
-  if (total > 0 && done === total) etatKey = "termine";
-  else if (done > 0 || inProgress > 0 || chantier.statut === "en_cours" || (chantier.date_debut && chantier.date_debut <= todayIso)) {
-    etatKey = "en_cours";
+function populateEntitySelects() {
+  const entOpts = '<option value="">— Aucune entreprise —</option>' +
+    entreprises.map(e => '<option value="' + esc(e.id) + '">' + esc(e.nom) + '</option>').join("");
+  const cliOpts = '<option value="">— Aucun client —</option>' +
+    clients.map(c => '<option value="' + esc(c.id) + '">' + esc(c.nom) + '</option>').join("");
+  ["#sel-entreprise", "#mc-entreprise", "#edit-c-entreprise"].forEach(s => { if ($(s)) $(s).innerHTML = entOpts; });
+  ["#sel-client", "#mc-client", "#edit-c-client"].forEach(s => { if ($(s)) $(s).innerHTML = cliOpts; });
+}
+
+/* ===== Entreprises (CRUD) ===== */
+function resetEntForm() {
+  $("#ent-id").value = "";
+  $("#ent-form-title").textContent = "Ajouter une entreprise";
+  $("#ent-nom").value = ""; $("#ent-tel").value = ""; $("#ent-email").value = ""; $("#ent-adr").value = "";
+  $("#ent-msg").textContent = ""; $("#ent-msg").className = "";
+}
+$("#ent-cancel").addEventListener("click", resetEntForm);
+
+function renderEntreprises() {
+  const box = $("#ent-list");
+  if (!entreprises.length) {
+    box.innerHTML = '<p class="note">Aucune entreprise enregistrée.</p>';
+    return;
   }
-  return { total, done, remaining, pct, etatKey, etatLabel: ETATS_CHANTIER[etatKey] };
+  box.innerHTML = '<div class="chantiers-grid">' + entreprises.map(e =>
+    '<article class="chantier-item">' +
+      '<div class="chantier-head"><span class="chantier-title">' + esc(e.nom) + '</span></div>' +
+      '<div class="chantier-meta">' +
+        (e.telephone ? '<span><b>Tél :</b> ' + esc(e.telephone) + '</span>' : '') +
+        (e.email ? '<span><b>E-mail :</b> ' + esc(e.email) + '</span>' : '') +
+        (e.adresse ? '<span><b>Adresse :</b> ' + esc(e.adresse) + '</span>' : '') +
+      '</div>' +
+      '<div class="actions" style="margin-bottom:0">' +
+        '<button type="button" data-edit-ent="' + esc(e.id) + '">Modifier</button>' +
+        '<button type="button" class="danger" data-del-ent="' + esc(e.id) + '">Supprimer</button>' +
+      '</div>' +
+    '</article>'
+  ).join("") + '</div>';
 }
 
-function progressStats(tasks) {
-  const list = Array.isArray(tasks) ? tasks : [];
-  const total = list.length;
-  const done = list.filter(t => {
-    const codeKey = t.code || t.id;
-    const s = st && st[codeKey];
-    const statut = s && s.statut ? s.statut : t.statut;
-    return normalizeStatut(statut) === "terminee";
-  }).length;
-  const pct = total > 0 ? Math.round((done / total) * 100) : 0;
-  return { done, total, pct };
+async function loadEntreprises() {
+  entreprises = readJson(ENT_CACHE_KEY, []);
+  populateEntitySelects();
+  renderEntreprises();
+  if (!authSession || !authSession.user) return;
+  await refreshSessionIfNeeded();
+  try {
+    const res = await fetch(SUPABASE_URL + "/rest/v1/entreprises?select=*&order=nom", {
+      headers: sbHeaders({ Accept: "application/json" })
+    });
+    if (res.ok) {
+      entreprises = await res.json();
+      writeJson(ENT_CACHE_KEY, entreprises);
+      populateEntitySelects();
+      renderEntreprises();
+    }
+  } catch (e) {}
 }
 
-function renderProgressBar(targetEl, tasks, labelPrefix = "Avancement") {
-  if (!targetEl) return;
-  const { done, total, pct } = progressStats(tasks);
-  targetEl.innerHTML =
-    '<div class="progress-label"><span><b>' + esc(labelPrefix) + ' :</b> ' + done + ' / ' + total + ' tâche' + (total > 1 ? 's' : '') + ' terminée' + (done > 1 ? 's' : '') + '</span><span><b>' + pct + '%</b></span></div>' +
-    '<div class="progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pct + '" aria-label="' + esc(labelPrefix) + ' : ' + pct + '%">' +
-      '<div class="progress-fill" style="width:' + pct + '%"></div>' +
-    '</div>';
+$("#ent-form").addEventListener("submit", async ev => {
+  ev.preventDefault();
+  const msg = $("#ent-msg");
+  const nom = $("#ent-nom").value.trim();
+  const telephone = $("#ent-tel").value.trim() || null;
+  const email = $("#ent-email").value.trim() || null;
+  const adresse = $("#ent-adr").value.trim() || null;
+  const id = $("#ent-id").value.trim();
+  if (!nom) return;
+
+  if (!authSession || !authSession.user) {
+    msg.className = "feedback err"; msg.textContent = "Connectez-vous pour enregistrer dans Supabase."; return;
+  }
+  await refreshSessionIfNeeded();
+  const headers = sbHeaders({ "Content-Type": "application/json", Prefer: "return=representation" });
+
+  try {
+    if (id) {
+      const res = await fetch(SUPABASE_URL + "/rest/v1/entreprises?id=eq." + encodeURIComponent(id), {
+        method: "PATCH", headers, body: JSON.stringify({ nom, telephone, email, adresse })
+      });
+      if (!res.ok) throw new Error("Erreur " + res.status);
+      msg.className = "feedback ok"; msg.textContent = "Entreprise mise à jour.";
+    } else {
+      const res = await fetch(SUPABASE_URL + "/rest/v1/entreprises", {
+        method: "POST", headers, body: JSON.stringify({ proprietaire_id: authSession.user.id, nom, telephone, email, adresse })
+      });
+      if (!res.ok) throw new Error("Erreur " + res.status);
+      msg.className = "feedback ok"; msg.textContent = "Entreprise ajoutée.";
+    }
+    await loadEntreprises();
+    resetEntForm();
+  } catch (e) {
+    msg.className = "feedback err"; msg.textContent = e.message;
+  }
+});
+
+$("#ent-list").addEventListener("click", async ev => {
+  const editId = ev.target.closest("button[data-edit-ent]")?.dataset.editEnt;
+  if (editId) {
+    const item = entreprises.find(x => String(x.id) === String(editId));
+    if (!item) return;
+    $("#ent-id").value = item.id;
+    $("#ent-form-title").textContent = "Modifier l’entreprise";
+    $("#ent-nom").value = item.nom || "";
+    $("#ent-tel").value = item.telephone || "";
+    $("#ent-email").value = item.email || "";
+    $("#ent-adr").value = item.adresse || "";
+    return;
+  }
+  const delId = ev.target.closest("button[data-del-ent]")?.dataset.delEnt;
+  if (delId && authSession) {
+    await refreshSessionIfNeeded();
+    await fetch(SUPABASE_URL + "/rest/v1/entreprises?id=eq." + encodeURIComponent(delId), {
+      method: "DELETE", headers: sbHeaders()
+    }).catch(() => {});
+    await loadEntreprises();
+  }
+});
+
+/* ===== Clients (CRUD) ===== */
+function resetCliForm() {
+  $("#cli-id").value = "";
+  $("#cli-form-title").textContent = "Ajouter un client";
+  $("#cli-nom").value = ""; $("#cli-tel").value = ""; $("#cli-email").value = ""; $("#cli-adr").value = "";
+  $("#cli-msg").textContent = ""; $("#cli-msg").className = "";
+}
+$("#cli-cancel").addEventListener("click", resetCliForm);
+
+function renderClients() {
+  const box = $("#cli-list");
+  if (!clients.length) {
+    box.innerHTML = '<p class="note">Aucun client enregistré.</p>';
+    return;
+  }
+  box.innerHTML = '<div class="chantiers-grid">' + clients.map(c =>
+    '<article class="chantier-item">' +
+      '<div class="chantier-head"><span class="chantier-title">' + esc(c.nom) + '</span></div>' +
+      '<div class="chantier-meta">' +
+        (c.telephone ? '<span><b>Tél :</b> ' + esc(c.telephone) + '</span>' : '') +
+        (c.email ? '<span><b>E-mail :</b> ' + esc(c.email) + '</span>' : '') +
+        (c.adresse ? '<span><b>Adresse :</b> ' + esc(c.adresse) + '</span>' : '') +
+      '</div>' +
+      '<div class="actions" style="margin-bottom:0">' +
+        '<button type="button" data-edit-cli="' + esc(c.id) + '">Modifier</button>' +
+        '<button type="button" class="danger" data-del-cli="' + esc(c.id) + '">Supprimer</button>' +
+      '</div>' +
+    '</article>'
+  ).join("") + '</div>';
 }
 
+async function loadClients() {
+  clients = readJson(CLI_CACHE_KEY, []);
+  populateEntitySelects();
+  renderClients();
+  if (!authSession || !authSession.user) return;
+  await refreshSessionIfNeeded();
+  try {
+    const res = await fetch(SUPABASE_URL + "/rest/v1/clients?select=*&order=nom", {
+      headers: sbHeaders({ Accept: "application/json" })
+    });
+    if (res.ok) {
+      clients = await res.json();
+      writeJson(CLI_CACHE_KEY, clients);
+      populateEntitySelects();
+      renderClients();
+    }
+  } catch (e) {}
+}
+
+$("#cli-form").addEventListener("submit", async ev => {
+  ev.preventDefault();
+  const msg = $("#cli-msg");
+  const nom = $("#cli-nom").value.trim();
+  const telephone = $("#cli-tel").value.trim() || null;
+  const email = $("#cli-email").value.trim() || null;
+  const adresse = $("#cli-adr").value.trim() || null;
+  const id = $("#cli-id").value.trim();
+  if (!nom) return;
+
+  if (!authSession || !authSession.user) {
+    msg.className = "feedback err"; msg.textContent = "Connectez-vous pour enregistrer dans Supabase."; return;
+  }
+  await refreshSessionIfNeeded();
+  const headers = sbHeaders({ "Content-Type": "application/json", Prefer: "return=representation" });
+
+  try {
+    if (id) {
+      const res = await fetch(SUPABASE_URL + "/rest/v1/clients?id=eq." + encodeURIComponent(id), {
+        method: "PATCH", headers, body: JSON.stringify({ nom, telephone, email, adresse })
+      });
+      if (!res.ok) throw new Error("Erreur " + res.status);
+      msg.className = "feedback ok"; msg.textContent = "Client mis à jour.";
+    } else {
+      const res = await fetch(SUPABASE_URL + "/rest/v1/clients", {
+        method: "POST", headers, body: JSON.stringify({ proprietaire_id: authSession.user.id, nom, telephone, email, adresse })
+      });
+      if (!res.ok) throw new Error("Erreur " + res.status);
+      msg.className = "feedback ok"; msg.textContent = "Client ajouté.";
+    }
+    await loadClients();
+    resetCliForm();
+  } catch (e) {
+    msg.className = "feedback err"; msg.textContent = e.message;
+  }
+});
+
+$("#cli-list").addEventListener("click", async ev => {
+  const editId = ev.target.closest("button[data-edit-cli]")?.dataset.editCli;
+  if (editId) {
+    const item = clients.find(x => String(x.id) === String(editId));
+    if (!item) return;
+    $("#cli-id").value = item.id;
+    $("#cli-form-title").textContent = "Modifier le client";
+    $("#cli-nom").value = item.nom || "";
+    $("#cli-tel").value = item.telephone || "";
+    $("#cli-email").value = item.email || "";
+    $("#cli-adr").value = item.adresse || "";
+    return;
+  }
+  const delId = ev.target.closest("button[data-del-cli]")?.dataset.delCli;
+  if (delId && authSession) {
+    await refreshSessionIfNeeded();
+    await fetch(SUPABASE_URL + "/rest/v1/clients?id=eq." + encodeURIComponent(delId), {
+      method: "DELETE", headers: sbHeaders()
+    }).catch(() => {});
+    await loadClients();
+  }
+});
+
+/* ===== Modèles & Planning (sans dépendances) ===== */
 function showError(titre, items) {
-  const e = $("#err");
-  e.className = "error";
+  const e = $("#err"); e.className = "error";
   e.innerHTML = "<strong>" + esc(titre) + "</strong><ul>" + items.map(i => "<li>" + esc(i) + "</li>").join("") + "</ul>";
   e.hidden = false; $("#app").hidden = true;
 }
 
 function validate(j) {
   const errs = [];
-  if (!Array.isArray(j)) return ["La base doit renvoyer une liste de chantiers."];
-  if (!j.length) return ["La liste de chantiers est vide."];
-  const ids = new Set();
+  if (!Array.isArray(j) || !j.length) return ["Aucun modèle disponible."];
   j.forEach((c, ci) => {
-    const w = "Chantier n° " + (ci + 1) + (c && c.nom ? " « " + c.nom + " »" : "");
-    if (!c || typeof c !== "object") { errs.push(w + " : n’est pas un objet."); return; }
-    if (!c.id || typeof c.id !== "string") errs.push(w + " : champ « id » manquant ou invalide");
-    else if (ids.has(c.id)) errs.push(w + " : l’id « " + c.id + " » est utilisé deux fois");
-    ids.add(c.id);
-    if (!c.nom || typeof c.nom !== "string") errs.push(w + " : champ « nom » manquant.");
-    if (!Array.isArray(c.taches) || !c.taches.length) { errs.push(w + " : champ « taches » manquant ou vide."); return; }
-    const tid = new Set(c.taches.map(t => t && t.id));
-    const seen = new Set();
-    c.taches.forEach((t, ti) => {
-      const tw = w + ", tâche n° " + (ti + 1) + (t && t.id ? " (" + t.id + ")" : "");
-      if (!t || typeof t !== "object") { errs.push(tw + " : n’est pas un objet."); return; }
-      if (!t.id || typeof t.id !== "string") errs.push(tw + " : champ « id » manquant");
-      else if (seen.has(t.id)) errs.push(tw + " : id en double");
-      seen.add(t.id);
-      if (!t.nom || typeof t.nom !== "string") errs.push(tw + " : champ « nom » manquant");
-      if (typeof t.effectif !== "number" || !(t.effectif >= 0)) errs.push(tw + " : « effectif » doit être un nombre positif ou nul");
-      if (!Array.isArray(t.apres)) errs.push(tw + " : « apres » doit être une liste");
-      else t.apres.forEach(a => { if (!tid.has(a)) errs.push(tw + " : dépend de « " + a + " » inexistante"); });
-      if (t.materiel != null && typeof t.materiel !== "string" && !Array.isArray(t.materiel)) errs.push(tw + " : « materiel » invalide");
-      if (Array.isArray(t.sous_taches) && t.sous_taches.length) {
-        t.sous_taches.forEach((s, si) => {
-          if (!s || !s.nom) errs.push(tw + ", sous-tâche n° " + (si + 1) + " : « nom » manquant");
-          if (!s || !isHalf(s.duree_jours)) errs.push(tw + ", sous-tâche n° " + (si + 1) + " : « duree_jours » invalide");
-        });
-      } else if (!isHalf(t.duree_jours)) errs.push(tw + " : « duree_jours » invalide");
-    });
+    if (!c || !c.id || !c.nom || !Array.isArray(c.taches) || !c.taches.length) errs.push("Modèle " + (ci + 1) + " invalide.");
   });
   return errs;
-}
-
-function lireCache() {
-  try { const c = JSON.parse(localStorage.getItem(CACHE_KEY)); return c && Array.isArray(c.data) ? c : null; } catch (e) { return null; }
-}
-function ecrireCache(d) {
-  try { localStorage.setItem(CACHE_KEY, JSON.stringify({ t: Date.now(), data: d })); } catch (e) { /* sans conséquence */ }
-}
-function lireChantiersCache() {
-  try { const c = JSON.parse(localStorage.getItem(CHANTIERS_CACHE_KEY)); return Array.isArray(c) ? c : []; } catch (e) { return []; }
-}
-function ecrireChantiersCache(list) {
-  try { localStorage.setItem(CHANTIERS_CACHE_KEY, JSON.stringify(list)); } catch (e) { /* sans conséquence */ }
 }
 
 async function load() {
@@ -608,534 +744,223 @@ async function load() {
       headers: sbHeaders({ Accept: "application/json" })
     });
     if (res.ok) {
-      let rows;
-      try { rows = await res.json(); }
-      catch (e) { return showError("Réponse illisible de la base de données", ["JSON invalide : " + e.message]); }
+      const rows = await res.json();
       j = Array.isArray(rows) ? rows.map(r => r.donnees) : rows;
-    } else if (res.status < 500) {
-      let detail = ""; try { detail = (await res.json()).message || ""; } catch (e) { /* sans détail */ }
-      return showError("Erreur Supabase (" + res.status + ")", detail ? [detail] : ["Vérifiez la configuration Supabase."]);
     }
-  } catch (e) { /* hors ligne */ }
+  } catch (e) {}
+
   if (j === null) {
-    const c = lireCache();
-    if (!c) return showError("Impossible de joindre Supabase", ["Aucune connexion ni cache local disponible."]);
+    const c = readJson(CACHE_KEY, null);
+    if (!c || !Array.isArray(c.data)) return showError("Supabase injoignable", ["Aucune connexion ni cache local."]);
     j = c.data; depuis = c.t;
   }
-  if (Array.isArray(j) && !j.length) return showError("Aucun modèle trouvé", ["Aucun modèle publié dans Supabase."]);
   const errs = validate(j);
-  if (errs.length) return showError("Format de données invalide", errs);
-  if (!depuis) ecrireCache(j);
-  const note = $("#cachenote");
-  note.hidden = !depuis;
-  if (depuis) note.textContent = "Modèles en cache local du " + new Date(depuis).toLocaleString("fr-FR") + ".";
+  if (errs.length) return showError("Données invalides", errs);
+  if (!depuis) writeJson(CACHE_KEY, { t: Date.now(), data: j });
+  $("#cachenote").hidden = !depuis;
+  if (depuis) $("#cachenote").textContent = "Cache local du " + new Date(depuis).toLocaleString("fr-FR");
+
   data = j;
   $("#sel").innerHTML = data.map((c, i) => '<option value="' + i + '">' + esc(c.nom) + "</option>").join("");
   $("#mc-modele").innerHTML = data.map((c, i) => '<option value="' + i + '">' + esc(c.nom) + "</option>").join("");
   $("#err").hidden = true; $("#app").hidden = false;
   select(0);
-  syncSuggestedEndDate();
-  await loadMesChantiers();
+  await Promise.all([loadEntreprises(), loadClients(), loadMesChantiers()]);
 }
 
 function initState(c) {
   st = {};
   c.taches.forEach(t => {
-    const subs = Array.isArray(t.sous_taches) && t.sous_taches.length ? t.sous_taches.map(s => s.duree_jours) : null;
-    st[t.id] = {
-      on: t.selectionnee !== false,
-      duree: subs ? null : t.duree_jours,
-      subs,
-      eff: t.effectif,
-      statut: normalizeStatut(t.statut),
-      dbId: t.dbId || null
-    };
+    st[t.id] = { on: true, duree: Number(t.duree_jours ?? 0), eff: Number(t.effectif ?? 0) };
   });
 }
-const dur = t => st[t.id].subs ? st[t.id].subs.reduce((a, b) => a + b, 0) : st[t.id].duree;
 
 function select(i) {
-  cur = data[i]; initState(cur); $("#titre").textContent = cur.nom;
-  $("#tasks").innerHTML = cur.taches.map(taskHtml).join("");
-  refresh();
+  cur = data[i]; initState(cur);
+  $("#titre").textContent = cur.nom;
+  $("#tasks").innerHTML = cur.taches.map(t => {
+    const s = st[t.id];
+    const mat = Array.isArray(t.materiel) ? t.materiel.join(", ") : (t.materiel || "");
+    return '<li class="task' + (t.effectif === 0 ? " attente" : "") + '" data-id="' + esc(t.id) + '">' +
+      '<div class="top"><div class="top-left"><input type="checkbox" checked data-k="on"><span class="nm"><span class="id">' + esc(t.id) + '</span>' + esc(t.nom) + '</span></div></div>' +
+      '<div class="fields">' +
+        '<label>Durée (j)<input type="number" min="0" step="0.5" value="' + s.duree + '" data-k="duree"></label>' +
+        '<label>Effectif<input type="number" min="0" step="1" value="' + s.eff + '" data-k="eff"></label>' +
+      '</div>' +
+      (mat ? '<div class="meta"><b>Matériel :</b> ' + esc(mat) + '</div>' : '') +
+    '</li>';
+  }).join("");
+  refreshTotals();
+  clearPlan();
 }
 
-function statutSelectHtml(currentStatut, attrs) {
-  const curSt = normalizeStatut(currentStatut);
-  return '<select class="status-sel" aria-label="État d’avancement" ' + attrs + '>' +
-    Object.entries(STATUTS).map(([val, lbl]) =>
-      '<option value="' + val + '"' + (val === curSt ? " selected" : "") + '>' + esc(lbl) + "</option>"
-    ).join("") +
-    "</select>";
-}
+function capVal() { const v = $("#d-cap").value, n = Number(v); return v !== "" && Number.isInteger(n) && n >= 1 ? n : null; }
 
-function taskHtml(t) {
-  const name = id => { const x = cur.taches.find(y => y.id === id); return x ? id + " – " + x.nom : id; };
-  const mat = Array.isArray(t.materiel) ? t.materiel.join(", ") : (t.materiel || "");
-  const s = st[t.id];
-  const isDone = s.statut === "terminee";
-  let h = '<li class="task' + (t.effectif === 0 ? " attente" : "") + (!s.on ? " off" : "") + (isDone ? " done-task" : "") + '" data-id="' + esc(t.id) + '">';
-  h += '<div class="top"><div class="top-left"><input type="checkbox"' + (s.on ? " checked" : "") + ' aria-label="Réaliser la tâche ' + esc(t.id) + '" data-k="on"><span class="nm"><span class="id">' + esc(t.id) + "</span>" + esc(t.nom) + "</span></div>";
-  h += '<label style="font-size:.86rem;color:var(--mute);display:flex;align-items:center;gap:6px">État ' + statutSelectHtml(s.statut, 'data-k="statut"') + '</label></div>';
-  h += '<div class="fields">';
-  h += s.subs ? '<span>Durée : <b data-r="dur"></b> j (somme des sous-tâches)</span>'
-              : '<label>Durée (j)<input type="number" min="0" step="0.5" inputmode="decimal" value="' + s.duree + '" data-k="duree"></label>';
-  h += '<label>Effectif<input type="number" min="0" step="1" inputmode="numeric" value="' + s.eff + '" data-k="eff"></label></div>';
-  h += '<div class="msg" data-r="msg" hidden></div>';
-  if (s.subs) h += '<ul class="subs">' + t.sous_taches.map((x, k) => '<li><span>' + esc(x.nom) + '</span><label>j <input type="number" min="0" step="0.5" inputmode="decimal" value="' + x.duree_jours + '" data-k="sub" data-n="' + k + '"></label></li>').join("") + "</ul>";
-  h += '<div class="meta">';
-  if (mat) h += "<div><b>Matériel :</b> " + esc(mat) + "</div>";
-  h += "<div><b>Après :</b> " + (t.apres.length ? esc(t.apres.map(name).join(" ; ")) : "aucune dépendance") + "</div>";
-  if (t.commentaire) h += "<div>" + esc(t.commentaire) + "</div>";
-  h += '</div><div data-r="warn"></div></li>';
-  return h;
-}
-
-function refresh() {
+function refreshTotals() {
   if (!cur) return;
   let d = 0, e = 0, n = 0;
   cur.taches.forEach(t => {
-    const li = $('li[data-id="' + CSS.escape(t.id) + '"]'), s = st[t.id], v = dur(t);
-    if (!li || !s) return;
-    li.classList.toggle("off", !s.on);
-    li.classList.toggle("done-task", s.statut === "terminee");
-    const r = li.querySelector('[data-r="dur"]'); if (r) r.textContent = fmt(v);
-    const miss = s.on ? t.apres.filter(a => !st[a] || !st[a].on) : [];
-    const cp = capVal();
-    li.querySelector('[data-r="warn"]').innerHTML = (miss.length ? '<span class="badge">Dépend de tâche(s) décochée(s) : ' + esc(miss.join(", ")) + "</span> " : "") +
-      (s.on && cp && s.eff > cp ? '<span class="badge">Cette tâche demande ' + s.eff + " personne(s) ; l’équipe disponible est de " + cp + ".</span>" : "");
-    if (s.on) { d += v; e += v * s.eff; n++; }
+    const s = st[t.id];
+    if (s && s.on) { d += s.duree; e += s.duree * s.eff; n++; }
+    const li = $('li[data-id="' + CSS.escape(t.id) + '"]');
+    if (li) li.classList.toggle("off", !s.on);
   });
-  $("#t-dur").textContent = fmt(d); $("#t-eff").textContent = fmt(e);
-  $("#t-cnt").textContent = n + " tâche" + (n > 1 ? "s" : "") + " sur " + cur.taches.length;
-  renderProgressBar($("#cur-progress"), cur.taches, "Progression du chantier");
+  $("#t-dur").textContent = fmt(d);
+  $("#t-eff").textContent = fmt(e);
+  $("#t-cnt").textContent = n + " tâche(s) sur " + cur.taches.length;
   markStale();
 }
 
-async function persistTaskStatut(chantierId, taskDbId, taskCode, newStatut) {
-  const cleanStatut = normalizeStatut(newStatut);
-  let changed = false;
-  mesChantiers = mesChantiers.map(ch => {
-    if (String(ch.id) !== String(chantierId)) return ch;
-    const updatedTasks = (ch.taches || []).map(t => {
-      if ((taskDbId && String(t.dbId || "") === String(taskDbId)) || (taskCode && String(t.code || t.id) === String(taskCode))) {
-        changed = true;
-        return { ...t, statut: cleanStatut };
-      }
-      return t;
-    });
-    return { ...ch, taches: updatedTasks };
-  });
-  if (changed) {
-    ecrireChantiersCache(mesChantiers);
-    renderMesChantiers();
-  }
-  if (taskDbId && !String(taskDbId).startsWith("local-") && authSession) {
-    await refreshSessionIfNeeded();
-    try {
-      const res = await fetch(SUPABASE_URL + "/rest/v1/taches_chantier?id=eq." + encodeURIComponent(taskDbId), {
-        method: "PATCH",
-        headers: sbHeaders({ "Content-Type": "application/json", Prefer: "return=representation" }),
-        body: JSON.stringify({ statut: cleanStatut })
-      });
-      $("#mc-sync-status").textContent = res.ok
-        ? "État enregistré dans Supabase (" + STATUTS[cleanStatut] + ")."
-        : "État enregistré localement (Supabase : " + res.status + ").";
-    } catch (e) {
-      $("#mc-sync-status").textContent = "Hors ligne : état enregistré localement.";
-    }
-  }
-}
-
-function handleTaskFieldChange(ev) {
-  const el = ev.target, k = el.dataset.k, li = el.closest("li"); if (!k || !li) return;
-  const s = st[li.dataset.id]; if (!s) return;
-  const msg = li.querySelector('[data-r="msg"]');
-  if (k === "on") {
-    s.on = el.checked;
-  } else if (k === "statut") {
-    s.statut = normalizeStatut(el.value);
-    if (cur && cur.chantierDbId) persistTaskStatut(cur.chantierDbId, s.dbId, li.dataset.id, s.statut);
-  } else {
-    const v = el.value === "" ? NaN : Number(el.value);
-    const ok = k === "eff" ? (isFinite(v) && v >= 0) : isHalf(v);
-    el.setAttribute("aria-invalid", ok ? "false" : "true");
-    msg.hidden = ok;
-    if (!ok) msg.textContent = k === "eff" ? "Effectif >= 0 requis." : "Durée par pas de 0,5 requise.";
-    else if (k === "eff") s.eff = v; else if (k === "duree") s.duree = v; else s.subs[+el.dataset.n] = v;
-  }
-  refresh();
-}
-
-$("#tasks").addEventListener("input", handleTaskFieldChange);
-$("#tasks").addEventListener("change", handleTaskFieldChange);
+$("#tasks").addEventListener("input", ev => {
+  const el = ev.target, k = el.dataset.k, li = el.closest("li");
+  if (!k || !li || !st[li.dataset.id]) return;
+  const s = st[li.dataset.id];
+  if (k === "on") s.on = el.checked;
+  else if (k === "duree") { const v = Number(el.value); if (isHalf(v)) s.duree = v; }
+  else if (k === "eff") { const v = Number(el.value); if (isFinite(v) && v >= 0) s.eff = v; }
+  refreshTotals();
+});
 $("#sel").addEventListener("change", e => select(+e.target.value));
 $("#reset").addEventListener("click", () => select(+$("#sel").value));
 
-/* ===== Planning & Export .ics ===== */
+/* Calcul séquentiel simple (sans dépendances) */
 let unav = [], shown = false, lastPlan = null;
 const pd = s => { const [y, m, d] = s.split("-").map(Number); return new Date(Date.UTC(y, m - 1, d)); };
 const iso = d => d.toISOString().slice(0, 10);
 const addD = (d, n) => new Date(d.getTime() + n * 86400000);
 const fdate = d => d.toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 const fshort = d => d.toLocaleDateString("fr-FR", { weekday: "short", day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+const skipReason = d => { const w = d.getUTCDay(); return (w === 0 || w === 6 || unav.includes(iso(d))) ? "non travaillé" : null; };
 
-function easter(y) {
-  const a = y % 19, b = Math.floor(y / 100), c = y % 100, d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25),
-    g = Math.floor((b - f + 1) / 3), h = (19 * a + b - d - g + 15) % 30, i = Math.floor(c / 4), k = c % 4,
-    l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451),
-    mo = Math.floor((h + l - 7 * m + 114) / 31), da = ((h + l - 7 * m + 114) % 31) + 1;
-  return new Date(Date.UTC(y, mo - 1, da));
-}
-const hcache = {};
-function holidays(y) {
-  if (hcache[y]) return hcache[y];
-  const p = easter(y), f = (m, d) => iso(new Date(Date.UTC(y, m - 1, d)));
-  return hcache[y] = new Map([
-    [f(1, 1), "Jour de l’an"], [iso(addD(p, 1)), "Lundi de Pâques"], [f(5, 1), "Fête du Travail"], [f(5, 8), "Victoire 1945"],
-    [iso(addD(p, 39)), "Ascension"], [iso(addD(p, 50)), "Lundi de Pentecôte"], [f(7, 14), "Fête nationale"],
-    [f(8, 15), "Assomption"], [f(11, 1), "Toussaint"], [f(11, 11), "Armistice 1918"], [f(12, 25), "Noël"]]);
-}
-const baseReason = d => { const w = d.getUTCDay(); if (w === 0 || w === 6) return "week-end"; return holidays(d.getUTCFullYear()).get(iso(d)) || null; };
-const skipReason = d => baseReason(d) || (unav.includes(iso(d)) ? "indisponible" : null);
-function capVal() { const v = $("#d-cap").value, n = Number(v); return v !== "" && Number.isInteger(n) && n >= 1 ? n : null; }
-
-function buildPlanFromModel(model, start, cap, stateMap) {
-  const act = new Set(model.taches.filter(t => stateMap[t.id].on).map(t => t.id));
-  const left = model.taches.filter(t => stateMap[t.id].on), order = [], place = [], fin = {}, use = [];
-  const taskDur = t => stateMap[t.id].subs ? stateMap[t.id].subs.reduce((a, b) => a + b, 0) : stateMap[t.id].duree;
-  while (left.length) {
-    const i = left.findIndex(t => t.apres.every(a => !act.has(a) || fin[a] !== undefined));
-    if (i < 0) return { cycle: left.map(t => t.id) };
-    const t = left.splice(i, 1)[0], n = Math.round(taskDur(t) * 2), e = stateMap[t.id].eff;
-    if (n > 0 && e > cap) return { overflow: true };
-    let s = Math.max(0, ...t.apres.filter(a => act.has(a)).map(a => fin[a]));
-    for (;;) {
-      let ok = true;
-      for (let k = s; k < s + n; k++) if ((use[k] || 0) + e > cap) { ok = false; s = k + 1; break; }
-      if (ok) break;
-    }
-    for (let k = s; k < s + n; k++) use[k] = (use[k] || 0) + e;
-    fin[t.id] = s + n; order.push(t); place.push({ t, s, n });
-  }
-  const total = Math.max(0, ...Object.values(fin)), cal = [];
-  let d = start, h = 0, guard = 0;
-  while (cal.length < total) {
-    while (skipReason(d)) { d = addD(d, 1); h = 0; if (++guard > 4000) return { overflow: true }; }
-    cal.push({ date: iso(d), half: h });
-    if (h === 0) h = 1; else { h = 0; d = addD(d, 1); }
-  }
+function buildSeqPlan(startStr, cap, taskList, stateMap) {
+  let d = pd(startStr), h = 0, guard = 0;
   const rows = [];
-  place.forEach((p, o) => { for (let k = 0; k < p.n; k++) rows.push({ ...cal[p.s + k], idx: p.s + k, o, t: p.t, k: k + 1, n: p.n }); });
-  rows.sort((a, b) => a.idx - b.idx || a.o - b.o);
-  return { rows, order };
-}
-function buildPlan(start, cap) { return buildPlanFromModel(cur, start, cap, st); }
-function estimateEndDateForModel(model, startStr) {
-  if (!model || !startStr) return startStr || "";
-  const tempState = {}; let maxEff = 1;
-  model.taches.forEach(t => {
-    const subs = Array.isArray(t.sous_taches) && t.sous_taches.length ? t.sous_taches.map(s => s.duree_jours) : null;
-    tempState[t.id] = { on: true, duree: subs ? null : t.duree_jours, subs, eff: t.effectif };
-    if (typeof t.effectif === "number" && t.effectif > maxEff) maxEff = t.effectif;
-  });
-  const plan = buildPlanFromModel(model, pd(startStr), capVal() || maxEff, tempState);
-  return (plan.rows && plan.rows.length) ? plan.rows[plan.rows.length - 1].date : startStr;
-}
-function hypHtml(plan, s, end) {
-  const li = [];
-  li.push("Horaires : du lundi au vendredi, matin 8 h–12 h, après-midi 14 h–18 h (0,5 j par demi-journée). Effectif disponible : " + (capVal() ?? "?") + " pers.");
-  let ex = "Jours exclus : week-ends, jours fériés français et indisponibilités.";
-  if (s) {
-    const up = end || (s.slice(0, 4) + "-12-31"), list = [];
-    for (let y = +s.slice(0, 4); y <= +up.slice(0, 4); y++) holidays(y).forEach((nom, dt) => { if (dt >= s && dt <= up) list.push([dt, nom]); });
-    unav.filter(u => u >= s && u <= up).forEach(u => list.push([u, "indisponibilité"]));
-    list.sort((a, b) => a[0].localeCompare(b[0]));
-    ex += list.length ? " Dans la période : " + list.map(x => fshort(pd(x[0])) + " (" + x[1] + ")").join(" ; ") + "." : " Aucun dans la période.";
-  }
-  li.push(ex);
-  return '<div class="hyp"><h3>Hypothèses de calcul</h3><ul>' + li.map(x => "<li>" + esc(x) + "</li>").join("") + "</ul></div>";
-}
-function renderPlan() {
-  if (!cur) return;
-  const s = $("#d-start").value, lim = $("#d-lim").value, act = cur.taches.filter(t => st[t.id].on), cap = capVal();
-  let out = "", plan = null, end = null; lastPlan = null;
-  if (!s) out += '<p class="note">Choisissez une date de début pour calculer le planning.</p>';
-  else if (!act.length) out += '<p class="note">Aucune tâche cochée.</p>';
-  else if (cap === null) out += '<p class="bad" role="alert">Renseignez l’effectif disponible (entier >= 1).</p>';
-  else if (act.some(t => st[t.id].eff > cap)) out += '<p class="bad" role="alert">Effectif insuffisant pour certaines tâches.</p>';
-  else {
-    plan = buildPlan(pd(s), cap);
-    if (plan.cycle) out += '<p class="bad" role="alert">Dépendances circulaires : ' + esc(plan.cycle.join(", ")) + ".</p>";
-    else if (plan.overflow) out += '<p class="bad" role="alert">Aucun jour travaillable trouvé.</p>';
-    else if (!plan.rows.length) out += '<p class="note">Durée totale nulle.</p>';
-    else {
-      const last = plan.rows[plan.rows.length - 1]; end = last.date; lastPlan = plan;
-      const endTxt = fdate(pd(end)) + (last.half ? " (18 h)" : " (12 h)");
-      const late = lim ? plan.rows.filter(r => r.date > lim).length : 0;
-      if (lim && lim < s) out += '<p class="bad" role="alert">Date limite antérieure au début. Fin prévue : ' + esc(endTxt) + ".</p>";
-      else if (late) out += '<p class="bad" role="alert">Fin prévue le ' + esc(endTxt) + " (" + late + " demi-journée(s) après la date limite).</p>";
-      else out += '<p class="ok">Fin prévue : <b>' + esc(endTxt) + "</b>.</p>";
-      out += '<div class="tw"><table><thead><tr><th>Date</th><th>Demi-journée</th><th>Tâche</th><th>État</th><th>Durée</th><th>Pers.</th></tr></thead><tbody>' +
-        plan.rows.map(r => {
-          const stLbl = STATUTS[normalizeStatut(st[r.t.id] && st[r.t.id].statut)];
-          return "<tr" + (lim && r.date > lim ? ' class="late"' : "") + "><td>" + esc(fshort(pd(r.date))) + "</td><td>" + (r.half ? "Après-midi 14 h–18 h" : "Matin 8 h–12 h") +
-          "</td><td><b>" + esc(r.t.id) + "</b> " + esc(r.t.nom) + (r.n > 1 ? " <small>(" + r.k + "/" + r.n + ")</small>" : "") + "</td><td>" + esc(stLbl) + "</td><td>0,5 j</td><td>" + st[r.t.id].eff + "</td></tr>";
-        }).join("") + "</tbody></table></div>";
+  for (const t of taskList) {
+    const s = stateMap[t.id];
+    if (!s || !s.on) continue;
+    const halfCount = Math.round(Number(s.duree) * 2);
+    for (let k = 0; k < halfCount; k++) {
+      while (skipReason(d)) { d = addD(d, 1); h = 0; if (++guard > 4000) return { overflow: true }; }
+      rows.push({ date: iso(d), half: h, t, k: k + 1, n: halfCount, eff: s.eff });
+      if (h === 0) h = 1; else { h = 0; d = addD(d, 1); }
     }
   }
-  $("#plan-body").innerHTML = out + hypHtml(plan, s, end);
-  shown = true; $("#stale").hidden = true; $("#b-ics").disabled = !lastPlan;
+  return { rows };
 }
-function renderUnav() {
-  $("#d-list").innerHTML = unav.map(u => "<li><span>" + esc(fshort(pd(u))) + '</span><button type="button" data-d="' + u + '">Supprimer</button></li>').join("");
+
+function estimateEndDate(model, startStr) {
+  if (!model || !startStr) return startStr || "";
+  const temp = {};
+  model.taches.forEach(t => { temp[t.id] = { on: true, duree: Number(t.duree_jours ?? 0), eff: Number(t.effectif ?? 0) }; });
+  const res = buildSeqPlan(startStr, 99, model.taches, temp);
+  return (res.rows && res.rows.length) ? res.rows[res.rows.length - 1].date : startStr;
 }
-$("#d-addbtn").addEventListener("click", () => {
-  const v = $("#d-add").value; if (!v) return;
-  if (!unav.includes(v)) { unav.push(v); unav.sort(); }
-  $("#d-add").value = ""; renderUnav(); markStale();
-});
-$("#d-list").addEventListener("click", e => {
-  const b = e.target.closest("button[data-d]"); if (!b) return;
-  unav = unav.filter(u => u !== b.dataset.d); renderUnav(); markStale();
-});
-["#d-start", "#d-lim"].forEach(id => { $(id).addEventListener("input", markStale); $(id).addEventListener("change", markStale); });
+
 function clearPlan() {
   shown = false; lastPlan = null; $("#stale").hidden = true; $("#b-ics").disabled = true;
   $("#plan-body").innerHTML = '<p class="note">Cliquez sur « Recalculer le planning ».</p>';
 }
 function markStale() {
-  if (!shown) { if (!$("#plan-body").innerHTML) clearPlan(); return; }
+  if (!shown) return;
   $("#stale").hidden = false; $("#b-ics").disabled = true;
 }
-const icsEsc = s => String(s ?? "").replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\r?\n/g, "\\n");
-function fold(line) {
-  const enc = new TextEncoder(); let out = "", cu = "", n = 0, lim = 75;
-  for (const ch of line) { const b = enc.encode(ch).length; if (n + b > lim) { out += cu + "\r\n "; cu = ""; n = 0; lim = 74; } cu += ch; n += b; }
-  return out + cu;
+
+function renderPlan() {
+  if (!cur) return;
+  const s = $("#d-start").value, lim = $("#d-lim").value, cap = capVal();
+  const act = cur.taches.filter(t => st[t.id].on);
+  lastPlan = null;
+  let out = "";
+  if (!s) out = '<p class="note">Choisissez une date de début.</p>';
+  else if (!act.length) out = '<p class="note">Aucune tâche cochée.</p>';
+  else if (cap === null) out = '<p class="bad">Indiquez un effectif disponible (>= 1).</p>';
+  else if (act.some(t => st[t.id].eff > cap)) out = '<p class="bad">Certaines tâches demandent plus de personnes que l’effectif disponible (' + cap + ').</p>';
+  else {
+    const plan = buildSeqPlan(s, cap, cur.taches, st);
+    if (plan.overflow) out = '<p class="bad">Impossible de placer les tâches.</p>';
+    else if (!plan.rows.length) out = '<p class="note">Durée nulle.</p>';
+    else {
+      lastPlan = plan;
+      const last = plan.rows[plan.rows.length - 1];
+      const endTxt = fdate(pd(last.date)) + (last.half ? " (18 h)" : " (12 h)");
+      const late = lim ? plan.rows.filter(r => r.date > lim).length : 0;
+      out = late
+        ? '<p class="bad">Fin prévue le ' + esc(endTxt) + ' (' + late + ' demi-journée(s) après la date limite).</p>'
+        : '<p class="ok">Fin prévue : <b>' + esc(endTxt) + '</b>.</p>';
+      out += '<div class="tw"><table><thead><tr><th>Date</th><th>Demi-journée</th><th>Tâche</th><th>Durée</th><th>Pers.</th></tr></thead><tbody>' +
+        plan.rows.map(r => '<tr' + (lim && r.date > lim ? ' class="late"' : '') + '>' +
+          '<td>' + esc(fshort(pd(r.date))) + '</td>' +
+          '<td>' + (r.half ? "Après-midi 14 h–18 h" : "Matin 8 h–12 h") + '</td>' +
+          '<td><b>' + esc(r.t.id) + '</b> ' + esc(r.t.nom) + (r.n > 1 ? ' <small>(' + r.k + '/' + r.n + ')</small>' : '') + '</td>' +
+          '<td>0,5 j</td><td>' + r.eff + '</td></tr>').join("") +
+        '</tbody></table></div>';
+    }
+  }
+  $("#plan-body").innerHTML = out;
+  shown = true; $("#stale").hidden = true; $("#b-ics").disabled = !lastPlan;
 }
-function exportIcs() {
-  if (!lastPlan || !lastPlan.rows.length) return;
-  const stamp = new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
-  const client = $("#c-nom").value.trim() || "non renseigné", ent = $("#e-nom").value.trim(), adr = $("#c-adr").value.trim();
-  const L = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Chantier Planner//FR", "CALSCALE:GREGORIAN", "METHOD:PUBLISH"];
-  lastPlan.rows.forEach(r => {
-    const t = r.t, ds = r.date.replace(/-/g, ""), hh = r.half ? ["140000", "180000"] : ["080000", "120000"];
-    const desc = ["Chantier : " + cur.nom, "Client : " + client, ent ? "Entreprise : " + ent : null, "Tâche : " + t.id + " – " + t.nom].filter(Boolean).join("\n");
-    L.push("BEGIN:VEVENT", "UID:" + (cur.id + "-" + t.id).replace(/[^\w.-]/g, "_") + "-" + ds + "-" + (r.half ? "pm" : "am") + "@chantier-planner",
-      "DTSTAMP:" + stamp, "DTSTART:" + ds + "T" + hh[0], "DTEND:" + ds + "T" + hh[1], "SUMMARY:" + icsEsc(t.id + " – " + t.nom));
-    if (adr) L.push("LOCATION:" + icsEsc(adr));
-    L.push("DESCRIPTION:" + icsEsc(desc), "END:VEVENT");
-  });
-  L.push("END:VCALENDAR");
-  const blob = new Blob([L.map(fold).join("\r\n") + "\r\n"], { type: "text/calendar;charset=utf-8" });
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(blob); a.download = "planning-" + cur.id.replace(/[^\w-]/g, "_") + ".ics";
-  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-}
+
+$("#d-addbtn").addEventListener("click", () => {
+  const v = $("#d-add").value; if (!v) return;
+  if (!unav.includes(v)) { unav.push(v); unav.sort(); }
+  $("#d-add").value = "";
+  $("#d-list").innerHTML = unav.map(u => '<li><span>' + esc(fshort(pd(u))) + '</span><button type="button" data-d="' + u + '">Supprimer</button></li>').join("");
+  markStale();
+});
+$("#d-list").addEventListener("click", e => {
+  const d = e.target.closest("button[data-d]")?.dataset.d; if (!d) return;
+  unav = unav.filter(u => u !== d);
+  $("#d-list").innerHTML = unav.map(u => '<li><span>' + esc(fshort(pd(u))) + '</span><button type="button" data-d="' + u + '">Supprimer</button></li>').join("");
+  markStale();
+});
+["#d-start", "#d-lim"].forEach(id => { $(id).addEventListener("input", markStale); $(id).addEventListener("change", markStale); });
 $("#b-calc").addEventListener("click", renderPlan);
-$("#b-ics").addEventListener("click", exportIcs);
-$("#d-cap").addEventListener("input", () => { if (cur) refresh(); });
-$("#sel").addEventListener("change", clearPlan);
+$("#d-cap").addEventListener("input", refreshTotals);
 
-/* ===== Navigation & Tableau de bord (CRUD) ===== */
-function switchTab(tab) {
-  const isChantiers = tab === "chantiers";
-  $("#view-planning").hidden = isChantiers;
-  $("#view-chantiers").hidden = !isChantiers;
-  $("#tab-planning").classList.toggle("active", !isChantiers);
-  $("#tab-chantiers").classList.toggle("active", isChantiers);
-}
-$("#tab-planning").addEventListener("click", () => switchTab("planning"));
-$("#tab-chantiers").addEventListener("click", async () => {
-  switchTab("chantiers");
-  await loadMesChantiers();
-});
-
-$("#open-create-modal").addEventListener("click", () => {
-  if (!authSession || !authSession.user) {
-    setAuthTab("login");
-    openModal("modal-auth");
-    return;
-  }
-  syncSuggestedEndDate();
-  $("#mc-msg").textContent = "";
-  $("#mc-msg").className = "";
-  openModal("modal-create");
-});
-
-document.querySelectorAll(".filter-btn[data-filter]").forEach(btn => {
-  btn.addEventListener("click", () => {
-    activeFilter = btn.dataset.filter || "tous";
-    document.querySelectorAll(".filter-btn[data-filter]").forEach(b => {
-      b.classList.toggle("active", b.dataset.filter === activeFilter);
-    });
-    renderMesChantiers();
-  });
-});
-
-function syncSuggestedEndDate() {
-  const idx = Number($("#mc-modele").value || 0);
-  const model = data[idx];
-  const startStr = $("#mc-debut").value;
-  if (!model || !startStr) return;
-  const est = estimateEndDateForModel(model, startStr);
-  if (est) $("#mc-fin").value = est;
-}
-$("#mc-modele").addEventListener("change", syncSuggestedEndDate);
-$("#mc-debut").addEventListener("change", syncSuggestedEndDate);
-$("#mc-debut").addEventListener("input", syncSuggestedEndDate);
-
-function setMcMessage(text, isError) {
-  const el = $("#mc-msg");
-  el.className = "feedback " + (isError ? "err" : "ok");
-  el.textContent = text;
+/* ===== Tableau de bord « Mes chantiers » ===== */
+function computeChantierMetrics(ch) {
+  const tList = Array.isArray(ch.taches) ? ch.taches : [];
+  const total = tList.length;
+  const done = tList.filter(t => normalizeStatut(t.statut) === "terminee").length;
+  const inProgress = tList.filter(t => normalizeStatut(t.statut) === "en_cours").length;
+  const remaining = Math.max(0, total - done);
+  const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+  const todayIso = new Date().toISOString().slice(0, 10);
+  let etatKey = "a_venir";
+  if (total > 0 && done === total) etatKey = "termine";
+  else if (done > 0 || inProgress > 0 || (ch.date_debut && ch.date_debut <= todayIso)) etatKey = "en_cours";
+  return { total, done, remaining, pct, etatKey, etatLabel: ETATS_CHANTIER[etatKey] };
 }
 
-function normalizeTaskCopy(t, index) {
-  const matArr = Array.isArray(t.materiel)
-    ? t.materiel.map(String)
-    : (typeof t.materiel === "string" && t.materiel.trim() ? t.materiel.split(",").map(s => s.trim()).filter(Boolean) : []);
-  const subs = Array.isArray(t.sous_taches) && t.sous_taches.length
-    ? t.sous_taches.map((s, si) => ({ nom: String(s.nom), duree_jours: Number(s.duree_jours), ordre: si + 1 }))
-    : [];
-  const computedDur = subs.length ? subs.reduce((a, b) => a + b.duree_jours, 0) : Number(t.duree_jours || 0);
-  return {
-    id: String(t.id), dbId: t.dbId || null, code: String(t.id), nom: String(t.nom),
-    duree_jours: computedDur, effectif: Number(t.effectif ?? 0), materiel: matArr,
-    commentaire: t.commentaire || null, ordre: index + 1, statut: normalizeStatut(t.statut),
-    apres: Array.isArray(t.apres) ? t.apres.map(String) : [], sous_taches: subs
-  };
-}
-
-async function saveChantierToSupabase(chantierPayload, tasksCopy) {
-  if (!authSession || !authSession.user || !authSession.user.id) {
-    throw new Error("Connexion requise pour enregistrer dans Supabase.");
-  }
-  await refreshSessionIfNeeded();
-  const headers = sbHeaders({ "Content-Type": "application/json", Prefer: "return=representation" });
-  const resChantier = await fetch(SUPABASE_URL + "/rest/v1/chantiers", {
-    method: "POST",
-    headers,
-    body: JSON.stringify({ ...chantierPayload, proprietaire_id: authSession.user.id })
-  });
-  if (!resChantier.ok) {
-    let errDetail = ""; try { errDetail = (await resChantier.json()).message || ""; } catch (e) { /* sans détail */ }
-    throw new Error("Création refusée (" + resChantier.status + ")" + (errDetail ? " : " + errDetail : ""));
-  }
-  const createdRows = await resChantier.json();
-  const createdChantier = Array.isArray(createdRows) ? createdRows[0] : createdRows;
-  const chantierId = createdChantier && createdChantier.id;
-  if (chantierId && tasksCopy.length) {
-    const tacheRows = tasksCopy.map(t => ({
-      chantier_id: chantierId, code: t.code, nom: t.nom, duree_jours: t.duree_jours,
-      effectif: t.effectif, materiel: t.materiel, commentaire: t.commentaire, ordre: t.ordre,
-      duree_initiale: t.duree_jours, effectif_initial: t.effectif, selectionnee: true,
-      statut: normalizeStatut(t.statut)
-    }));
-    const resTasks = await fetch(SUPABASE_URL + "/rest/v1/taches_chantier", {
-      method: "POST", headers, body: JSON.stringify(tacheRows)
-    });
-    if (resTasks.ok) {
-      const inserted = await resTasks.json();
-      if (Array.isArray(inserted)) {
-        inserted.forEach(row => {
-          const match = tasksCopy.find(item => item.code === row.code);
-          if (match && row.id) match.dbId = row.id;
-        });
-      }
-    }
-  }
-  return createdChantier;
-}
-
-async function loadMesChantiers() {
-  if (!authSession || !authSession.user) {
-    mesChantiers = [];
-    $("#mc-sync-status").textContent = "Connectez-vous pour charger vos chantiers depuis Supabase.";
-    renderMesChantiers();
-    return;
-  }
-  await refreshSessionIfNeeded();
-  const localList = lireChantiersCache();
-  if (localList.length) mesChantiers = localList;
-  try {
-    const res = await fetch(SUPABASE_URL + "/rest/v1/chantiers?select=*,taches_chantier(*)&order=created_at.desc", {
-      headers: sbHeaders({ Accept: "application/json" })
-    });
-    if (res.ok) {
-      const rows = await res.json();
-      if (Array.isArray(rows)) {
-        mesChantiers = rows.map(r => {
-          const existing = localList.find(item => String(item.id) === String(r.id));
-          return {
-            id: r.id, nom: r.nom, client_nom: r.client_nom || "Client non renseigné",
-            client_adresse: r.client_adresse || "", date_debut: r.date_debut || "",
-            date_fin_prevue: r.date_fin_prevue || r.date_limite || "", statut: r.statut || "planifie",
-            taches: Array.isArray(r.taches_chantier)
-              ? [...r.taches_chantier].sort((a, b) => (a.ordre || 0) - (b.ordre || 0)).map((t, idx) => {
-                  const localTask = existing && Array.isArray(existing.taches)
-                    ? existing.taches.find(lt => (lt.dbId && String(lt.dbId) === String(t.id)) || String(lt.code || lt.id) === String(t.code))
-                    : null;
-                  return {
-                    id: t.code || t.id || ("T" + (idx + 1)), dbId: t.id || null,
-                    code: t.code || ("T" + (idx + 1)), nom: t.nom,
-                    duree_jours: Number(t.duree_jours ?? 0), effectif: Number(t.effectif ?? 0),
-                    statut: normalizeStatut(t.statut || (localTask && localTask.statut)),
-                    materiel: Array.isArray(t.materiel) ? t.materiel : (t.materiel ? [t.materiel] : []),
-                    commentaire: t.commentaire || "", apres: []
-                  };
-                })
-              : []
-          };
-        });
-        ecrireChantiersCache(mesChantiers);
-        $("#mc-sync-status").textContent = "Synchronisé avec Supabase (" + new Date().toLocaleTimeString("fr-FR") + ").";
-      }
-    } else {
-      $("#mc-sync-status").textContent = "Lecture Supabase (" + res.status + ").";
-    }
-  } catch (e) {
-    $("#mc-sync-status").textContent = "Hors ligne : affichage du cache local.";
-  }
-  renderMesChantiers();
-}
-
-function renderDashboardKpis(itemsWithMetrics) {
-  const total = itemsWithMetrics.length;
-  const cntAvenir = itemsWithMetrics.filter(x => x.m.etatKey === "a_venir").length;
-  const cntEnCours = itemsWithMetrics.filter(x => x.m.etatKey === "en_cours").length;
-  const cntTermine = itemsWithMetrics.filter(x => x.m.etatKey === "termine").length;
-  const avgPct = total > 0 ? Math.round(itemsWithMetrics.reduce((acc, x) => acc + x.m.pct, 0) / total) : 0;
-
+function renderDashboardKpis(enriched) {
+  const total = enriched.length;
+  const aVenir = enriched.filter(x => x.m.etatKey === "a_venir").length;
+  const enCours = enriched.filter(x => x.m.etatKey === "en_cours").length;
+  const termine = enriched.filter(x => x.m.etatKey === "termine").length;
+  const avg = total ? Math.round(enriched.reduce((s, x) => s + x.m.pct, 0) / total) : 0;
   $("#mc-count").textContent = String(total);
   $("#f-cnt-tous").textContent = String(total);
-  $("#f-cnt-a_venir").textContent = String(cntAvenir);
-  $("#f-cnt-en_cours").textContent = String(cntEnCours);
-  $("#f-cnt-termine").textContent = String(cntTermine);
-
+  $("#f-cnt-a_venir").textContent = String(aVenir);
+  $("#f-cnt-en_cours").textContent = String(enCours);
+  $("#f-cnt-termine").textContent = String(termine);
   $("#mc-kpis").innerHTML =
     '<div class="kpi"><span class="val">' + total + '</span><span class="lbl">Chantiers</span></div>' +
-    '<div class="kpi"><span class="val">' + cntAvenir + '</span><span class="lbl">À venir</span></div>' +
-    '<div class="kpi"><span class="val">' + cntEnCours + '</span><span class="lbl">En cours</span></div>' +
-    '<div class="kpi"><span class="val">' + cntTermine + '</span><span class="lbl">Terminés</span></div>' +
-    '<div class="kpi"><span class="val">' + avgPct + '%</span><span class="lbl">Avancement moyen</span></div>';
+    '<div class="kpi"><span class="val">' + aVenir + '</span><span class="lbl">À venir</span></div>' +
+    '<div class="kpi"><span class="val">' + enCours + '</span><span class="lbl">En cours</span></div>' +
+    '<div class="kpi"><span class="val">' + termine + '</span><span class="lbl">Terminés</span></div>' +
+    '<div class="kpi"><span class="val">' + avg + '%</span><span class="lbl">Avancement moyen</span></div>';
 }
 
 function renderMesChantiers() {
   const enriched = mesChantiers.map((c, idx) => ({ c, idx, m: computeChantierMetrics(c) }));
   renderDashboardKpis(enriched);
-  const filtered = activeFilter === "tous" ? enriched : enriched.filter(entry => entry.m.etatKey === activeFilter);
+  const filtered = activeFilter === "tous" ? enriched : enriched.filter(x => x.m.etatKey === activeFilter);
   const box = $("#mc-list");
   if (!filtered.length) {
-    box.innerHTML = mesChantiers.length
-      ? '<p class="note">Aucun chantier pour ce filtre.</p>'
-      : '<p class="note">Aucun chantier enregistré. Cliquez sur « + Nouveau chantier » pour en créer un.</p>';
+    box.innerHTML = '<p class="note">Aucun chantier à afficher.</p>';
     return;
   }
   box.innerHTML = '<div class="chantiers-grid">' + filtered.map(({ c, idx, m }) => {
-    const debutTxt = c.date_debut ? fshort(pd(c.date_debut)) : "Non définie";
-    const finTxt = c.date_fin_prevue ? fshort(pd(c.date_fin_prevue)) : "Non définie";
     const tList = Array.isArray(c.taches) ? c.taches : [];
     return '<article class="chantier-item">' +
       '<div class="chantier-head">' +
@@ -1144,110 +969,188 @@ function renderMesChantiers() {
       '</div>' +
       '<div class="chantier-meta">' +
         '<span><b>Client :</b> ' + esc(c.client_nom || "—") + '</span>' +
-        '<span><b>Début :</b> ' + esc(debutTxt) + '</span>' +
-        '<span><b>Fin prévue :</b> ' + esc(finTxt) + '</span>' +
+        (c.entreprise_nom ? '<span><b>Entreprise :</b> ' + esc(c.entreprise_nom) + '</span>' : '') +
+        '<span><b>Début :</b> ' + esc(c.date_debut ? fshort(pd(c.date_debut)) : "—") + '</span>' +
+        '<span><b>Fin prévue :</b> ' + esc(c.date_fin_prevue ? fshort(pd(c.date_fin_prevue)) : "—") + '</span>' +
       '</div>' +
       '<div class="chantier-meta">' +
         '<span><b>Avancement :</b> ' + m.pct + '%</span>' +
-        '<span><b>Tâches terminées :</b> ' + m.done + '</span>' +
-        '<span><b>Tâches restantes :</b> ' + m.remaining + '</span>' +
+        '<span><b>Terminées :</b> ' + m.done + '</span>' +
+        '<span><b>Restantes :</b> ' + m.remaining + '</span>' +
       '</div>' +
       '<div class="progress-wrap">' +
-        '<div class="progress-label"><span>' + m.done + ' terminée' + (m.done > 1 ? 's' : '') + ' · ' + m.remaining + ' restante' + (m.remaining > 1 ? 's' : '') + ' sur ' + m.total + '</span><span><b>' + m.pct + '%</b></span></div>' +
-        '<div class="progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + m.pct + '"><div class="progress-fill" style="width:' + m.pct + '%"></div></div>' +
+        '<div class="progress-bar"><div class="progress-fill" style="width:' + m.pct + '%"></div></div>' +
       '</div>' +
       (tList.length
         ? '<ul class="chantier-tasks-list">' + tList.map((t, tIdx) =>
             '<li class="chantier-task-row">' +
-              '<span><b>' + esc(t.id || t.code) + '</b> – ' + esc(t.nom) + ' <small>(' + esc(fmt(t.duree_jours)) + ' j · ' + esc(t.effectif) + ' pers.)</small></span>' +
+              '<span><b>' + esc(t.code || t.id) + '</b> – ' + esc(t.nom) + '</span>' +
               statutSelectHtml(t.statut, 'data-mc-statut="1" data-cidx="' + idx + '" data-tidx="' + tIdx + '"') +
             '</li>'
           ).join("") + '</ul>'
-        : '<p class="note">Aucune tâche enregistrée.</p>') +
+        : '') +
       '<div class="actions" style="margin-top:6px;margin-bottom:0">' +
         '<button type="button" data-edit-chantier="' + idx + '">Modifier</button>' +
-        '<button type="button" data-open-chantier="' + idx + '">Ouvrir dans le planning</button>' +
         '<button type="button" class="danger" data-del-chantier="' + idx + '">Supprimer</button>' +
       '</div>' +
     '</article>';
   }).join("") + '</div>';
 }
 
-/* Création (Pop-up modal-create) */
+document.querySelectorAll(".filter-btn[data-filter]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    activeFilter = btn.dataset.filter || "tous";
+    document.querySelectorAll(".filter-btn[data-filter]").forEach(b => b.classList.toggle("active", b.dataset.filter === activeFilter));
+    renderMesChantiers();
+  });
+});
+
+function syncCreateEndDate() {
+  const model = data[Number($("#mc-modele").value || 0)];
+  const startStr = $("#mc-debut").value;
+  if (model && startStr) $("#mc-fin").value = estimateEndDate(model, startStr);
+}
+$("#mc-modele").addEventListener("change", syncCreateEndDate);
+$("#mc-debut").addEventListener("change", syncCreateEndDate);
+
+$("#open-create-modal").addEventListener("click", () => {
+  if (!authSession || !authSession.user) { setAuthTab("login"); openModal("modal-auth"); return; }
+  populateEntitySelects();
+  syncCreateEndDate();
+  $("#mc-msg").textContent = "";
+  openModal("modal-create");
+});
+
 $("#mc-form").addEventListener("submit", async ev => {
   ev.preventDefault();
-  const idx = Number($("#mc-modele").value || 0);
-  const model = data[idx];
+  const msg = $("#mc-msg");
+  const model = data[Number($("#mc-modele").value || 0)];
   const nom = $("#mc-nom").value.trim();
-  const clientNom = $("#mc-client").value.trim();
-  const clientAdr = $("#mc-adr").value.trim();
   const dateDebut = $("#mc-debut").value;
   const dateFin = $("#mc-fin").value;
-  if (!model || !nom || !clientNom || !dateDebut || !dateFin) {
-    setMcMessage("Veuillez remplir tous les champs obligatoires.", true);
-    return;
+  const entId = $("#mc-entreprise").value || null;
+  const cliId = $("#mc-client").value || null;
+  const entObj = entreprises.find(e => String(e.id) === String(entId));
+  const cliObj = clients.find(c => String(c.id) === String(cliId));
+  const adr = $("#mc-adr").value.trim() || (cliObj && cliObj.adresse) || null;
+
+  if (!model || !nom || !dateDebut || !dateFin) return;
+  if (!authSession || !authSession.user) {
+    msg.className = "feedback err"; msg.textContent = "Connectez-vous d’abord."; return;
   }
-  if (dateFin < dateDebut) {
-    setMcMessage("La date de fin prévue ne peut pas être antérieure à la date de début.", true);
-    return;
-  }
-  const tasksCopy = JSON.parse(JSON.stringify(model.taches)).map((t, i) => normalizeTaskCopy(t, i));
-  const payload = {
-    nom, statut: "planifie", client_nom: clientNom, client_adresse: clientAdr || null,
-    date_debut: dateDebut, date_fin_prevue: dateFin,
-    entreprise_nom: $("#e-nom").value.trim() || null,
-    entreprise_telephone: $("#e-tel").value.trim() || null,
-    entreprise_email: $("#e-mail").value.trim() || null
-  };
-  $("#mc-submit").disabled = true;
+  await refreshSessionIfNeeded();
+  const headers = sbHeaders({ "Content-Type": "application/json", Prefer: "return=representation" });
+
   try {
-    let savedId = "local-" + Date.now(), cloudSaved = false;
-    try {
-      const created = await saveChantierToSupabase(payload, tasksCopy);
-      if (created && created.id) { savedId = created.id; cloudSaved = true; }
-    } catch (cloudErr) {
-      setMcMessage(!navigator.onLine ? "Hors ligne : enregistré localement." : "Enregistré localement (" + cloudErr.message + ").", navigator.onLine);
+    const res = await fetch(SUPABASE_URL + "/rest/v1/chantiers", {
+      method: "POST",
+      headers,
+      body: JSON.stringify({
+        proprietaire_id: authSession.user.id,
+        modele_id: null,
+        entreprise_id: entId,
+        client_id: cliId,
+        nom,
+        statut: "planifie",
+        entreprise_nom: entObj ? entObj.nom : null,
+        entreprise_telephone: entObj ? entObj.telephone : null,
+        entreprise_email: entObj ? entObj.email : null,
+        client_nom: cliObj ? cliObj.nom : null,
+        client_adresse: adr,
+        date_debut: dateDebut,
+        date_fin_prevue: dateFin
+      })
+    });
+    if (!res.ok) throw new Error("Erreur " + res.status);
+    const createdArr = await res.json();
+    const created = Array.isArray(createdArr) ? createdArr[0] : createdArr;
+    if (created && created.id && Array.isArray(model.taches) && model.taches.length) {
+      const taskRows = model.taches.map((t, i) => ({
+        chantier_id: created.id,
+        code: String(t.id),
+        nom: String(t.nom),
+        duree_jours: Number(t.duree_jours ?? 0),
+        effectif: Number(t.effectif ?? 0),
+        materiel: Array.isArray(t.materiel) ? t.materiel : (t.materiel ? [t.materiel] : []),
+        commentaire: t.commentaire || null,
+        ordre: i + 1,
+        selectionnee: true,
+        statut: "a_faire"
+      }));
+      await fetch(SUPABASE_URL + "/rest/v1/taches_chantier", {
+        method: "POST", headers, body: JSON.stringify(taskRows)
+      });
     }
-    const record = { id: savedId, nom, client_nom: clientNom, client_adresse: clientAdr, date_debut: dateDebut, date_fin_prevue: dateFin, statut: "planifie", taches: tasksCopy };
-    mesChantiers = [record, ...mesChantiers.filter(item => item.id !== savedId)];
-    ecrireChantiersCache(mesChantiers);
-    renderMesChantiers();
-    if (cloudSaved) {
-      setMcMessage("Chantier « " + nom + " » enregistré dans Supabase.", false);
-      $("#mc-nom").value = ""; $("#mc-client").value = ""; $("#mc-adr").value = "";
-      setTimeout(() => closeModal("modal-create"), 450);
-    }
-  } finally {
-    $("#mc-submit").disabled = false;
+    $("#mc-nom").value = ""; $("#mc-adr").value = "";
+    closeModal("modal-create");
+    await loadMesChantiers();
+  } catch (e) {
+    msg.className = "feedback err"; msg.textContent = e.message;
   }
 });
 
-/* Modification (Pop-up modal-edit) */
-function openEditChantierModal(idx) {
-  const ch = mesChantiers[idx];
-  if (!ch) return;
-  $("#edit-c-idx").value = String(idx);
-  $("#edit-c-nom").value = ch.nom || "";
-  $("#edit-c-client").value = ch.client_nom || "";
-  $("#edit-c-adr").value = ch.client_adresse || "";
-  $("#edit-c-debut").value = ch.date_debut || "";
-  $("#edit-c-fin").value = ch.date_fin_prevue || "";
-  $("#edit-c-statut").value = ch.statut || "planifie";
-  $("#edit-c-msg").textContent = "";
-  $("#edit-c-msg").className = "";
+/* Changement rapide de statut depuis le tableau de bord */
+$("#mc-list").addEventListener("change", async ev => {
+  const selEl = ev.target.closest("select[data-mc-statut]");
+  if (!selEl) return;
+  const ch = mesChantiers[Number(selEl.dataset.cidx)];
+  const task = ch && ch.taches && ch.taches[Number(selEl.dataset.tidx)];
+  if (!ch || !task) return;
+  const nextStatut = normalizeStatut(selEl.value);
+  task.statut = nextStatut;
+  writeJson(CHANTIERS_CACHE_KEY, mesChantiers);
+  renderMesChantiers();
 
-  const tList = Array.isArray(ch.taches) ? ch.taches : [];
-  $("#edit-c-tasks").innerHTML = tList.length
-    ? tList.map((t, tIdx) =>
-        '<li class="chantier-task-row">' +
-          '<span><b>' + esc(t.id || t.code) + '</b> – ' + esc(t.nom) + '</span>' +
-          statutSelectHtml(t.statut, 'data-edit-tidx="' + tIdx + '"') +
-        '</li>'
-      ).join("")
-    : '<li class="note">Aucune tâche sur ce chantier.</li>';
+  if (task.id && !String(task.id).startsWith("local-") && authSession) {
+    await refreshSessionIfNeeded();
+    await fetch(SUPABASE_URL + "/rest/v1/taches_chantier?id=eq." + encodeURIComponent(task.id), {
+      method: "PATCH",
+      headers: sbHeaders({ "Content-Type": "application/json", Prefer: "return=representation" }),
+      body: JSON.stringify({ statut: nextStatut })
+    }).catch(() => {});
+  }
+});
 
-  openModal("modal-edit");
-}
+/* Modification / Suppression depuis le tableau de bord */
+$("#mc-list").addEventListener("click", async ev => {
+  const editIdx = ev.target.closest("button[data-edit-chantier]")?.dataset.editChantier;
+  if (editIdx !== undefined) {
+    const ch = mesChantiers[Number(editIdx)];
+    if (!ch) return;
+    populateEntitySelects();
+    $("#edit-c-idx").value = editIdx;
+    $("#edit-c-nom").value = ch.nom || "";
+    $("#edit-c-entreprise").value = ch.entreprise_id || "";
+    $("#edit-c-client").value = ch.client_id || "";
+    $("#edit-c-adr").value = ch.client_adresse || "";
+    $("#edit-c-debut").value = ch.date_debut || "";
+    $("#edit-c-fin").value = ch.date_fin_prevue || "";
+    $("#edit-c-msg").textContent = "";
+    $("#edit-c-tasks").innerHTML = (ch.taches || []).map((t, tIdx) =>
+      '<li class="chantier-task-row">' +
+        '<span><b>' + esc(t.code) + '</b> – ' + esc(t.nom) + '</span>' +
+        statutSelectHtml(t.statut, 'data-edit-tidx="' + tIdx + '"') +
+      '</li>'
+    ).join("");
+    openModal("modal-edit");
+    return;
+  }
+
+  const delIdx = ev.target.closest("button[data-del-chantier]")?.dataset.delChantier;
+  if (delIdx !== undefined) {
+    const ch = mesChantiers[Number(delIdx)];
+    if (!ch) return;
+    if (ch.id && !String(ch.id).startsWith("local-") && authSession) {
+      await refreshSessionIfNeeded();
+      await fetch(SUPABASE_URL + "/rest/v1/chantiers?id=eq." + encodeURIComponent(ch.id), {
+        method: "DELETE", headers: sbHeaders()
+      }).catch(() => {});
+    }
+    mesChantiers.splice(Number(delIdx), 1);
+    writeJson(CHANTIERS_CACHE_KEY, mesChantiers);
+    renderMesChantiers();
+  }
+});
 
 $("#edit-chantier-form").addEventListener("submit", async ev => {
   ev.preventDefault();
@@ -1256,73 +1159,49 @@ $("#edit-chantier-form").addEventListener("submit", async ev => {
   if (!ch) return;
 
   const nom = $("#edit-c-nom").value.trim();
-  const clientNom = $("#edit-c-client").value.trim();
-  const clientAdr = $("#edit-c-adr").value.trim();
-  const dateDebut = $("#edit-c-debut").value;
-  const dateFin = $("#edit-c-fin").value;
-  const statut = $("#edit-c-statut").value;
-
-  if (!nom || !clientNom) {
-    $("#edit-c-msg").className = "feedback err";
-    $("#edit-c-msg").textContent = "Le nom du chantier et le client sont obligatoires.";
-    return;
-  }
-  if (dateDebut && dateFin && dateFin < dateDebut) {
-    $("#edit-c-msg").className = "feedback err";
-    $("#edit-c-msg").textContent = "La date de fin prévue ne peut pas être antérieure à la date de début.";
-    return;
-  }
+  const entId = $("#edit-c-entreprise").value || null;
+  const cliId = $("#edit-c-client").value || null;
+  const entObj = entreprises.find(e => String(e.id) === String(entId));
+  const cliObj = clients.find(c => String(c.id) === String(cliId));
+  const adr = $("#edit-c-adr").value.trim() || null;
+  const dateDebut = $("#edit-c-debut").value || null;
+  const dateFin = $("#edit-c-fin").value || null;
 
   document.querySelectorAll("#edit-c-tasks select[data-edit-tidx]").forEach(sel => {
-    const tIdx = Number(sel.dataset.editTidx);
-    if (ch.taches && ch.taches[tIdx]) {
-      ch.taches[tIdx].statut = normalizeStatut(sel.value);
-    }
+    const t = ch.taches && ch.taches[Number(sel.dataset.editTidx)];
+    if (t) t.statut = normalizeStatut(sel.value);
   });
 
-  ch.nom = nom;
-  ch.client_nom = clientNom;
-  ch.client_adresse = clientAdr;
-  ch.date_debut = dateDebut;
-  ch.date_fin_prevue = dateFin;
-  ch.statut = statut;
-
-  ecrireChantiersCache(mesChantiers);
+  Object.assign(ch, {
+    nom, entreprise_id: entId, client_id: cliId,
+    entreprise_nom: entObj ? entObj.nom : null,
+    client_nom: cliObj ? cliObj.nom : null,
+    client_adresse: adr, date_debut: dateDebut, date_fin_prevue: dateFin
+  });
+  writeJson(CHANTIERS_CACHE_KEY, mesChantiers);
   renderMesChantiers();
 
   if (ch.id && !String(ch.id).startsWith("local-") && authSession) {
     await refreshSessionIfNeeded();
     const headers = sbHeaders({ "Content-Type": "application/json", Prefer: "return=representation" });
-    try {
-      await fetch(SUPABASE_URL + "/rest/v1/chantiers?id=eq." + encodeURIComponent(ch.id), {
-        method: "PATCH",
-        headers,
-        body: JSON.stringify({
-          nom, client_nom: clientNom, client_adresse: clientAdr || null,
-          date_debut: dateDebut || null, date_fin_prevue: dateFin || null, statut
-        })
-      });
-      for (const t of (ch.taches || [])) {
-        if (t.dbId && !String(t.dbId).startsWith("local-")) {
-          await fetch(SUPABASE_URL + "/rest/v1/taches_chantier?id=eq." + encodeURIComponent(t.dbId), {
-            method: "PATCH",
-            headers,
-            body: JSON.stringify({ statut: normalizeStatut(t.statut) })
-          }).catch(() => {});
-        }
+    await fetch(SUPABASE_URL + "/rest/v1/chantiers?id=eq." + encodeURIComponent(ch.id), {
+      method: "PATCH",
+      headers,
+      body: JSON.stringify({
+        nom, entreprise_id: entId, client_id: cliId,
+        entreprise_nom: ch.entreprise_nom, client_nom: ch.client_nom,
+        client_adresse: adr, date_debut: dateDebut, date_fin_prevue: dateFin
+      })
+    }).catch(() => {});
+    for (const t of (ch.taches || [])) {
+      if (t.id && !String(t.id).startsWith("local-")) {
+        await fetch(SUPABASE_URL + "/rest/v1/taches_chantier?id=eq." + encodeURIComponent(t.id), {
+          method: "PATCH", headers, body: JSON.stringify({ statut: normalizeStatut(t.statut) })
+        }).catch(() => {});
       }
-      $("#edit-c-msg").className = "feedback ok";
-      $("#edit-c-msg").textContent = "Modifications enregistrées dans Supabase.";
-    } catch (e) {
-      $("#edit-c-msg").className = "feedback ok";
-      $("#edit-c-msg").textContent = "Modifications enregistrées localement.";
     }
-  } else {
-    $("#edit-c-msg").className = "feedback ok";
-    $("#edit-c-msg").textContent = "Modifications enregistrées.";
   }
-
-  setTimeout(() => closeModal("modal-edit"), 400);
+  closeModal("modal-edit");
 });
 
 $("#edit-c-delete").addEventListener("click", async () => {
@@ -1336,68 +1215,56 @@ $("#edit-c-delete").addEventListener("click", async () => {
     }).catch(() => {});
   }
   mesChantiers.splice(idx, 1);
-  ecrireChantiersCache(mesChantiers);
+  writeJson(CHANTIERS_CACHE_KEY, mesChantiers);
   renderMesChantiers();
   closeModal("modal-edit");
 });
 
-$("#mc-refresh").addEventListener("click", loadMesChantiers);
-
-$("#mc-list").addEventListener("change", async ev => {
-  const selEl = ev.target.closest("select[data-mc-statut]");
-  if (!selEl) return;
-  const cIdx = Number(selEl.dataset.cidx), tIdx = Number(selEl.dataset.tidx);
-  const ch = mesChantiers[cIdx];
-  if (!ch || !Array.isArray(ch.taches) || !ch.taches[tIdx]) return;
-  const task = ch.taches[tIdx], nextStatut = normalizeStatut(selEl.value);
-  task.statut = nextStatut;
-  ecrireChantiersCache(mesChantiers);
+async function loadMesChantiers() {
+  mesChantiers = readJson(CHANTIERS_CACHE_KEY, []);
   renderMesChantiers();
-  await persistTaskStatut(ch.id, task.dbId, task.code || task.id, nextStatut);
-});
-
-$("#mc-list").addEventListener("click", async ev => {
-  const editBtn = ev.target.closest("button[data-edit-chantier]");
-  if (editBtn) { openEditChantierModal(Number(editBtn.dataset.editChantier)); return; }
-
-  const openBtn = ev.target.closest("button[data-open-chantier]");
-  if (openBtn) {
-    const ch = mesChantiers[Number(openBtn.dataset.openChantier)];
-    if (!ch) return;
-    cur = {
-      id: "chantier-" + ch.id, chantierDbId: ch.id, nom: ch.nom,
-      taches: Array.isArray(ch.taches) && ch.taches.length
-        ? JSON.parse(JSON.stringify(ch.taches)).map((t, i) => normalizeTaskCopy(t, i))
-        : JSON.parse(JSON.stringify(data[0].taches)).map((t, i) => normalizeTaskCopy(t, i))
-    };
-    initState(cur);
-    $("#titre").textContent = cur.nom;
-    $("#tasks").innerHTML = cur.taches.map(taskHtml).join("");
-    $("#c-nom").value = ch.client_nom || "";
-    $("#c-adr").value = ch.client_adresse || "";
-    if (ch.date_debut) $("#d-start").value = ch.date_debut;
-    if (ch.date_fin_prevue) $("#d-lim").value = ch.date_fin_prevue;
-    refresh(); clearPlan(); switchTab("planning");
+  if (!authSession || !authSession.user) {
+    $("#mc-sync-status").textContent = "Connectez-vous pour synchroniser avec Supabase.";
     return;
   }
-
-  const delBtn = ev.target.closest("button[data-del-chantier]");
-  if (delBtn) {
-    const idx = Number(delBtn.dataset.delChantier), ch = mesChantiers[idx];
-    if (!ch) return;
-    if (ch.id && !String(ch.id).startsWith("local-") && authSession) {
-      await refreshSessionIfNeeded();
-      await fetch(SUPABASE_URL + "/rest/v1/chantiers?id=eq." + encodeURIComponent(ch.id), {
-        method: "DELETE", headers: sbHeaders()
-      }).catch(() => {});
+  await refreshSessionIfNeeded();
+  try {
+    const res = await fetch(SUPABASE_URL + "/rest/v1/chantiers?select=*,taches_chantier(*)&order=created_at.desc", {
+      headers: sbHeaders({ Accept: "application/json" })
+    });
+    if (res.ok) {
+      const rows = await res.json();
+      if (Array.isArray(rows)) {
+        mesChantiers = rows.map(r => ({
+          id: r.id,
+          nom: r.nom,
+          entreprise_id: r.entreprise_id || null,
+          client_id: r.client_id || null,
+          entreprise_nom: r.entreprise_nom || "",
+          client_nom: r.client_nom || "",
+          client_adresse: r.client_adresse || "",
+          date_debut: r.date_debut || "",
+          date_fin_prevue: r.date_fin_prevue || r.date_limite || "",
+          taches: Array.isArray(r.taches_chantier)
+            ? [...r.taches_chantier].sort((a, b) => (a.ordre || 0) - (b.ordre || 0)).map(t => ({
+                id: t.id, code: t.code, nom: t.nom,
+                duree_jours: Number(t.duree_jours ?? 0), effectif: Number(t.effectif ?? 0),
+                statut: normalizeStatut(t.statut)
+              }))
+            : []
+        }));
+        writeJson(CHANTIERS_CACHE_KEY, mesChantiers);
+        $("#mc-sync-status").textContent = "Synchronisé (" + new Date().toLocaleTimeString("fr-FR") + ").";
+        renderMesChantiers();
+      }
     }
-    mesChantiers.splice(idx, 1);
-    ecrireChantiersCache(mesChantiers);
-    renderMesChantiers();
+  } catch (e) {
+    $("#mc-sync-status").textContent = "Hors ligne : cache local.";
   }
-});
+}
 
-/* ===== PWA ===== */
+$("#mc-refresh").addEventListener("click", loadMesChantiers);
+
 const showOffline = () => { $("#offline").hidden = navigator.onLine; };
 window.addEventListener("online", showOffline);
 window.addEventListener("offline", showOffline);
